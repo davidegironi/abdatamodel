@@ -1,0 +1,148 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{03068CBA-40E9-43B6-A734-BCD6F80D5D61}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>AB.DataModelSample.Model</RootNamespace>
+    <AssemblyName>ABDataModelSampleModel</AssemblyName>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="ABLoggerSQL">
+      <HintPath>..\packages\Ext\ABLoggerSQL\ABLoggerSQL.dll</HintPath>
+    </Reference>
+    <Reference Include="ABLoggerSQLEntity">
+      <HintPath>..\packages\Ext\ABLoggerSQLEntity\ABLoggerSQLEntity.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework">
+      <HintPath>..\packages\EntityFramework.6.1.2\lib\net40\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer">
+      <HintPath>..\packages\EntityFramework.6.1.2\lib\net40\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="ABDataModelSampleModel.cs" />
+    <Compile Include="ABDataModelSampleLoggedModel.cs" />
+    <Compile Include="Entity\blogs.cs">
+      <DependentUpon>Model_abdatamodelsample.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Entity\comments.cs">
+      <DependentUpon>Model_abdatamodelsample.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Entity\footertext.cs">
+      <DependentUpon>Model_abdatamodelsample.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Entity\footertextdesc.cs">
+      <DependentUpon>Model_abdatamodelsample.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Entity\Model_abdatamodelsample.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Model_abdatamodelsample.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Entity\Model_abdatamodelsample.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Model_abdatamodelsample.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Entity\Model_abdatamodelsample.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Model_abdatamodelsample.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="Entity\posts.cs">
+      <DependentUpon>Model_abdatamodelsample.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Entity\poststotags.cs">
+      <DependentUpon>Model_abdatamodelsample.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Entity\tags.cs">
+      <DependentUpon>Model_abdatamodelsample.tt</DependentUpon>
+    </Compile>
+    <Compile Include="FixEfProviderServicesProblem.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Repositories\BlogsRepository.cs" />
+    <Compile Include="Repositories\CommentsRepository.cs" />
+    <Compile Include="Repositories\FooterTextDescRepository.cs" />
+    <Compile Include="Repositories\FooterTextRepository.cs" />
+    <Compile Include="Repositories\PostsRepository.cs" />
+    <Compile Include="Repositories\PostsToTagsRepository.cs" />
+    <Compile Include="Repositories\TagsRepository.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+    <EntityDeploy Include="Entity\Model_abdatamodelsample.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>Model_abdatamodelsample.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <None Include="Entity\Model_abdatamodelsample.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>Model_abdatamodelsample.edmx</DependentUpon>
+      <LastGenOutput>Model_abdatamodelsample.Context.cs</LastGenOutput>
+    </None>
+    <None Include="Entity\Model_abdatamodelsample.edmx.diagram">
+      <DependentUpon>Model_abdatamodelsample.edmx</DependentUpon>
+    </None>
+    <None Include="Entity\Model_abdatamodelsample.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>Model_abdatamodelsample.edmx</DependentUpon>
+      <LastGenOutput>Model_abdatamodelsample.cs</LastGenOutput>
+    </None>
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ABDataLoggedModel\ABDataLoggedModel.csproj">
+      <Project>{13f30dba-43f5-42bb-b80a-f848f42e9bee}</Project>
+      <Name>ABDataLoggedModel</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\ABDataModel\ABDataModel.csproj">
+      <Project>{44230b3f-5ab0-4078-9702-f45377bc026b}</Project>
+      <Name>ABDataModel</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>
