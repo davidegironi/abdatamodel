@@ -256,7 +256,82 @@ namespace AB.DataModelSample.Model.Test
 
             samplemodel.FooterText.Remove(_footertext);
         }
-        
+
+        [Test]
+        public void TestExceptionFree1()
+        {
+            AddTestData();
+            
+            string[] errors = null;
+            string exceptionTrace = null;
+            
+            posts _posts = null;
+            tags _tags = null;
+            poststotags _poststotags = null;
+
+            //add post
+            _posts = new posts();
+            _posts.posts_title = "Post1";
+            _posts.posts_text = "test text 1";
+            _posts.posts_username = "username";
+            _posts.posts_email = "username@email.com";
+            
+            Assert.IsFalse(samplemodel.Posts.Add(ref errors, ref exceptionTrace, _posts));
+            Assert.That(errors.Length, Is.EqualTo(0));
+            Assert.IsTrue(!String.IsNullOrEmpty(exceptionTrace));
+            
+            _posts.blogs_id = samplemodel.Blogs.List(a => a.blogs_title == "Blog1").FirstOrDefault().blogs_id;
+            Assert.IsTrue(samplemodel.Posts.Add(ref errors, ref exceptionTrace, _posts));
+            Assert.That(errors.Length, Is.EqualTo(0));
+            Assert.IsTrue(String.IsNullOrEmpty(exceptionTrace));
+
+            //add tags
+            _tags = new tags();
+            _tags.tags_name = "Tag1";
+            samplemodel.Tags.Add(_tags);
+
+            _tags = new tags();
+            _tags.tags_name = "Tag2";
+            samplemodel.Tags.Add(_tags);
+
+            //edit post1
+            _posts = samplemodel.Posts.List(a => a.posts_title == "Post1").FirstOrDefault();
+            _posts.blogs_id = -1;
+            Assert.IsFalse(samplemodel.Posts.Update(ref errors, ref exceptionTrace, _posts));
+            Assert.That(errors.Length, Is.EqualTo(0));
+            Assert.IsTrue(!String.IsNullOrEmpty(exceptionTrace));
+
+            _posts.blogs_id = samplemodel.Blogs.List(a => a.blogs_title == "Blog1").FirstOrDefault().blogs_id;
+            Assert.IsTrue(samplemodel.Posts.Update(ref errors, ref exceptionTrace, _posts));
+            Assert.That(errors.Length, Is.EqualTo(0));
+            Assert.IsTrue(String.IsNullOrEmpty(exceptionTrace));
+
+            //add poststotags
+            _poststotags = new poststotags();
+            _poststotags.posts_id = samplemodel.Posts.List(a => a.posts_title == "Post1").FirstOrDefault().posts_id;
+            _poststotags.poststotags_comments = "123x";
+            Assert.IsFalse(samplemodel.PostsToTags.Add(ref errors, ref exceptionTrace, _poststotags));
+            Assert.That(errors.Length, Is.AtLeast(1));
+            Assert.IsTrue(String.IsNullOrEmpty(exceptionTrace));
+
+            _poststotags.tags_id = samplemodel.Tags.List(a => a.tags_name == "Tag1").FirstOrDefault().tags_id;
+            Assert.IsTrue(samplemodel.PostsToTags.Add(ref errors, ref exceptionTrace, _poststotags));
+            Assert.That(errors.Length, Is.EqualTo(0));
+            Assert.IsTrue(String.IsNullOrEmpty(exceptionTrace));
+
+            //edit poststotags
+            _poststotags = samplemodel.PostsToTags.List(a => a.poststotags_comments == "123x").FirstOrDefault();
+            _poststotags.tags_id = -1;
+            Assert.IsFalse(samplemodel.PostsToTags.Update(ref errors, ref exceptionTrace, _poststotags));
+            Assert.That(errors.Length, Is.AtLeast(1));
+            Assert.IsTrue(String.IsNullOrEmpty(exceptionTrace));
+
+            _poststotags.tags_id = samplemodel.Tags.List(a => a.tags_name == "Tag1").FirstOrDefault().tags_id;
+            Assert.IsTrue(samplemodel.PostsToTags.Update(ref errors, ref exceptionTrace, _poststotags));
+            Assert.That(errors.Length, Is.EqualTo(0));
+            Assert.IsTrue(String.IsNullOrEmpty(exceptionTrace));
+        }
+
         [Test]
         public void TestHelperConcurrency1()
         {

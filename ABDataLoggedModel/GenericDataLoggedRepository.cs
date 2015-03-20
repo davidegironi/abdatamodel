@@ -92,7 +92,7 @@ namespace AB.Data.Model
         /// </summary>
         /// <param name="loggerEnabled"></param>
         /// <param name="items"></param>
-        public virtual void Add(bool loggerEnabled, params T[] items)
+        public void Add(bool loggerEnabled, params T[] items)
         {
             List<ABLoggerSQLEntity.EntitiesToLogCollection> entitesToLog = new List<ABLoggerSQLEntity.EntitiesToLogCollection>();
 
@@ -134,6 +134,60 @@ namespace AB.Data.Model
         }
 
         /// <summary>
+        /// Add items and eventually log changes, do check actions, never throw exceptions, if any raised build the exception string
+        /// </summary>
+        /// <param name="loggerEnabled"></param>
+        /// <param name="errors"></param>
+        /// <param name="exceptionTrace"></param>
+        /// <param name="items"></param>
+        /// <returns></returns>
+        public bool Add(bool loggerEnabled, ref string[] errors, ref string exceptionTrace, params T[] items)
+        {
+            bool ret = false;
+            exceptionTrace = "";
+
+            try
+            {
+                //check if items can be added
+                if (CanAdd(ref errors, items))
+                {
+                    try
+                    {
+                        //try to add items
+                        Add(loggerEnabled, items);
+                        ret = true;
+                    }
+                    catch (Exception ex)
+                    {
+                        //build string for exception raised during context commit
+                        try
+                        {
+                            GetExceptionString(ref exceptionTrace, 0, ex);
+                        }
+                        catch
+                        {
+                            exceptionTrace = "EXCEPTIONERR   : There was an error loading this exception." + Environment.NewLine;
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                //build string for exception raised during check actions
+                try
+                {
+                    GetExceptionString(ref exceptionTrace, 0, ex);
+                }
+                catch
+                {
+                    exceptionTrace = "EXCEPTIONERR   : There was an error loading this exception." + Environment.NewLine;
+                }
+            }
+
+            return ret;
+        }
+
+        /// <summary>
         /// Add items, log if default loggerEnabled is true
         /// </summary>
         /// <param name="items"></param>
@@ -141,13 +195,13 @@ namespace AB.Data.Model
         {
             this.Add(LoggerEnabled, items);
         }
-
+        
         /// <summary>
         /// Update items and eventually log changes
         /// </summary>
         /// <param name="loggerEnabled"></param>
         /// <param name="items"></param>
-        public virtual void Update(bool loggerEnabled, params T[] items)
+        public void Update(bool loggerEnabled, params T[] items)
         {
             List<ABLoggerSQLEntity.EntitiesToLogCollection> entitesToLog = new List<ABLoggerSQLEntity.EntitiesToLogCollection>();
 
@@ -190,6 +244,60 @@ namespace AB.Data.Model
         }
 
         /// <summary>
+        /// Update items and eventually log changes, do check actions, never throw exceptions, if any raised build the exception string
+        /// </summary>
+        /// <param name="loggerEnabled"></param>
+        /// <param name="errors"></param>
+        /// <param name="exceptionTrace"></param>
+        /// <param name="items"></param>
+        /// <returns></returns>
+        public bool Update(bool loggerEnabled, ref string[] errors, ref string exceptionTrace, params T[] items)
+        {
+            bool ret = false;
+            exceptionTrace = "";
+
+            try
+            {
+                //check if items can be updated
+                if (CanUpdate(ref errors, items))
+                {
+                    try
+                    {
+                        //try to update items
+                        Add(loggerEnabled, items);
+                        ret = true;
+                    }
+                    catch (Exception ex)
+                    {
+                        //build string for exception raised during context commit
+                        try
+                        {
+                            GetExceptionString(ref exceptionTrace, 0, ex);
+                        }
+                        catch
+                        {
+                            exceptionTrace = "EXCEPTIONERR   : There was an error loading this exception." + Environment.NewLine;
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                //build string for exception raised during check actions
+                try
+                {
+                    GetExceptionString(ref exceptionTrace, 0, ex);
+                }
+                catch
+                {
+                    exceptionTrace = "EXCEPTIONERR   : There was an error loading this exception." + Environment.NewLine;
+                }
+            }
+
+            return ret;
+        }
+
+        /// <summary>
         /// Update items, log if default loggerEnabled is true
         /// </summary>
         /// <param name="items"></param>
@@ -203,7 +311,7 @@ namespace AB.Data.Model
         /// </summary>
         /// <param name="loggerEnabled"></param>
         /// <param name="items"></param>
-        public virtual void Remove(bool loggerEnabled, params T[] items)
+        public void Remove(bool loggerEnabled, params T[] items)
         {
             List<ABLoggerSQLEntity.EntitiesToLogCollection> entitesToLog = new List<ABLoggerSQLEntity.EntitiesToLogCollection>();
 
@@ -245,6 +353,60 @@ namespace AB.Data.Model
         }
 
         /// <summary>
+        /// Remove items and eventually log changes, do check actions, never throw exceptions, if any raised build the exception string
+        /// </summary>
+        /// <param name="loggerEnabled"></param>
+        /// <param name="errors"></param>
+        /// <param name="exceptionTrace"></param>
+        /// <param name="items"></param>
+        /// <returns></returns>
+        public bool Remove(bool loggerEnabled, ref string[] errors, ref string exceptionTrace, params T[] items)
+        {
+            bool ret = false;
+            exceptionTrace = "";
+
+            try
+            {
+                //check if items can be removed
+                if (CanRemove(ref errors, items))
+                {
+                    try
+                    {
+                        //try to remove items
+                        Remove(loggerEnabled, items);
+                        ret = true;
+                    }
+                    catch (Exception ex)
+                    {
+                        //build string for exception raised during context commit
+                        try
+                        {
+                            GetExceptionString(ref exceptionTrace, 0, ex);
+                        }
+                        catch
+                        {
+                            exceptionTrace = "EXCEPTIONERR   : There was an error loading this exception." + Environment.NewLine;
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                //build string for exception raised during check actions
+                try
+                {
+                    GetExceptionString(ref exceptionTrace, 0, ex);
+                }
+                catch
+                {
+                    exceptionTrace = "EXCEPTIONERR   : There was an error loading this exception." + Environment.NewLine;
+                }
+            }
+
+            return ret;
+        }
+
+        /// <summary>
         /// Remove items, log if default loggerEnabled is true
         /// </summary>
         /// <param name="items"></param>
@@ -252,13 +414,13 @@ namespace AB.Data.Model
         {
             this.Remove(LoggerEnabled, items);
         }
-
+        
         /// <summary>
         /// Get Logs from an item entry
         /// </summary>
         /// <param name="item"></param>
         /// <returns></returns>
-        public virtual IEnumerable<LoggerSQL> GetLogs(T item)
+        public IEnumerable<LoggerSQL> GetLogs(T item)
         {
             IEnumerable<LoggerSQL> ret = Enumerable.Empty<LoggerSQL>();
 

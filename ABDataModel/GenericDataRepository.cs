@@ -51,6 +51,11 @@ namespace AB.Data.Model
         private IGenericDataRepositoryExtCall[] extCalls = new IGenericDataRepositoryExtCall[] { };
 
         /// <summary>
+        /// Exception String Builder max depth
+        /// </summary>
+        private const int ExceptionStringBuilderMaxDepth = 10;
+
+        /// <summary>
         /// Instantiate the data repository, you must call the Initialize method
         /// </summary>
         public GenericDataRepository()
@@ -162,7 +167,7 @@ namespace AB.Data.Model
         /// </summary>
         /// <param name="navigationProperties"></param>
         /// <returns></returns>
-        public virtual IList<T> List(params Expression<Func<T, object>>[] navigationProperties)
+        public IList<T> List(params Expression<Func<T, object>>[] navigationProperties)
         {
             return List(null, navigationProperties);
         }
@@ -183,7 +188,7 @@ namespace AB.Data.Model
             }
 
             return itemfound;
-        }
+        }       
 
         /// <summary>
         /// Add entities to context
@@ -221,6 +226,59 @@ namespace AB.Data.Model
                 }
                 catch { }
             }
+        }
+
+        /// <summary>
+        /// Add entities to context, do check actions, never throw exceptions, if any raised build the exception string
+        /// </summary>
+        /// <param name="errors"></param>
+        /// <param name="exceptionTrace"></param>
+        /// <param name="items"></param>
+        /// <returns></returns>
+        public bool Add(ref string[] errors, ref string exceptionTrace, params T[] items)
+        {
+            bool ret = false;
+            exceptionTrace = "";
+
+            try
+            {
+                //check if item can be added
+                if (CanAdd(ref errors, items))
+                {
+                    try
+                    {
+                        //try to add item
+                        Add(items);
+                        ret = true;
+                    }
+                    catch (Exception ex)
+                    {
+                        //build string for exception raised during context commit
+                        try
+                        {
+                            GetExceptionString(ref exceptionTrace, 0, ex);
+                        }
+                        catch
+                        {
+                            exceptionTrace = "EXCEPTIONERR   : There was an error loading this exception." + Environment.NewLine;
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                //build string for exception raised during check actions
+                try
+                {
+                    GetExceptionString(ref exceptionTrace, 0, ex);
+                }
+                catch
+                {
+                    exceptionTrace = "EXCEPTIONERR   : There was an error loading this exception." + Environment.NewLine;
+                }
+            }
+            
+            return ret;
         }
 
         /// <summary>
@@ -262,6 +320,59 @@ namespace AB.Data.Model
         }
 
         /// <summary>
+        /// Updates context entities, do check actions, never throw exceptions, if any raised build the exception string
+        /// </summary>
+        /// <param name="errors"></param>
+        /// <param name="exceptionTrace"></param>
+        /// <param name="items"></param>
+        /// <returns></returns>
+        public bool Update(ref string[] errors, ref string exceptionTrace, params T[] items)
+        {
+            bool ret = false;
+            exceptionTrace = "";
+
+            try
+            {
+                //check if item can be updated
+                if (CanUpdate(ref errors, items))
+                {
+                    try
+                    {
+                        //try to update item
+                        Update(items);
+                        ret = true;
+                    }
+                    catch (Exception ex)
+                    {
+                        //build string for exception raised during context commit
+                        try
+                        {
+                            GetExceptionString(ref exceptionTrace, 0, ex);
+                        }
+                        catch
+                        {
+                            exceptionTrace = "EXCEPTIONERR   : There was an error loading this exception." + Environment.NewLine;
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                //build string for exception raised during check actions
+                try
+                {
+                    GetExceptionString(ref exceptionTrace, 0, ex);
+                }
+                catch
+                {
+                    exceptionTrace = "EXCEPTIONERR   : There was an error loading this exception." + Environment.NewLine;
+                }
+            }
+
+            return ret;
+        }
+
+        /// <summary>
         /// Remove entities from context
         /// </summary>
         /// <param name="items"></param>
@@ -297,6 +408,59 @@ namespace AB.Data.Model
                 }
                 catch { }
             }
+        }
+
+        /// <summary>
+        /// Remove entities from context, do check actions, never throw exceptions, if any raised build the exception string
+        /// </summary>
+        /// <param name="errors"></param>
+        /// <param name="exceptionTrace"></param>
+        /// <param name="items"></param>
+        /// <returns></returns>
+        public bool Remove(ref string[] errors, ref string exceptionTrace, params T[] items)
+        {
+            bool ret = false;
+            exceptionTrace = "";
+
+            try
+            {
+                //check if item can be removed
+                if (CanRemove(ref errors, items))
+                {
+                    try
+                    {
+                        //try to remove item
+                        Remove(items);
+                        ret = true;
+                    }
+                    catch (Exception ex)
+                    {
+                        //build string for exception raised during context commit
+                        try
+                        {
+                            GetExceptionString(ref exceptionTrace, 0, ex);
+                        }
+                        catch
+                        {
+                            exceptionTrace = "EXCEPTIONERR   : There was an error loading this exception." + Environment.NewLine;
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                //build string for exception raised during check actions
+                try
+                {
+                    GetExceptionString(ref exceptionTrace, 0, ex);
+                }
+                catch
+                {
+                    exceptionTrace = "EXCEPTIONERR   : There was an error loading this exception." + Environment.NewLine;
+                }
+            }
+
+            return ret;
         }
 
         /// <summary>
@@ -337,7 +501,7 @@ namespace AB.Data.Model
         /// </summary>
         /// <param name="items"></param>
         /// <returns></returns>
-        public virtual bool CanAdd(params T[] items)
+        public bool CanAdd(params T[] items)
         {
             string[] errors = new string[] { };
             return CanAdd(ref errors, items);
@@ -381,7 +545,7 @@ namespace AB.Data.Model
         /// </summary>
         /// <param name="items"></param>
         /// <returns></returns>
-        public virtual bool CanUpdate(params T[] items)
+        public bool CanUpdate(params T[] items)
         {
             string[] errors = new string[] { };
             return CanUpdate(ref errors, items);
@@ -431,7 +595,7 @@ namespace AB.Data.Model
         /// <param name="errors"></param>
         /// <param name="items"></param>
         /// <returns></returns>
-        public virtual bool CanRemove(bool checkForeingKeys, ref string[] errors, params T[] items)
+        public bool CanRemove(bool checkForeingKeys, ref string[] errors, params T[] items)
         {
             return CanRemove(checkForeingKeys, null, ref errors, items);
         }
@@ -442,7 +606,7 @@ namespace AB.Data.Model
         /// <param name="checkForeingKeys"></param>
         /// <param name="items"></param>
         /// <returns></returns>
-        public virtual bool CanRemove(bool checkForeingKeys, params T[] items)
+        public bool CanRemove(bool checkForeingKeys, params T[] items)
         {
             string[] errors = new string[] { };
             return CanRemove(checkForeingKeys, ref errors, items);
@@ -454,7 +618,7 @@ namespace AB.Data.Model
         /// <param name="errors"></param>
         /// <param name="items"></param>
         /// <returns></returns>
-        public virtual bool CanRemove(ref string[] errors, params T[] items)
+        public bool CanRemove(ref string[] errors, params T[] items)
         {
             return CanRemove(true, ref errors, items);
         }
@@ -464,7 +628,7 @@ namespace AB.Data.Model
         /// </summary>
         /// <param name="items"></param>
         /// <returns></returns>
-        public virtual bool CanRemove(params T[] items)
+        public bool CanRemove(params T[] items)
         {
             string[] errors = new string[] { };
             return CanRemove(true, ref errors, items);
@@ -566,6 +730,47 @@ namespace AB.Data.Model
             return ret;
         }
 
+        /// <summary>
+        /// Build the Exception string
+        /// </summary>
+        /// <param name="s"></param>
+        /// <param name="depth"></param>
+        /// <param name="ex"></param>
+        protected void GetExceptionString(ref string s, int depth, Exception ex)
+        {
+            if (ex == null)
+            {
+                s += "EXCEPTIONERR   : No Exception found." + Environment.NewLine;
+            }
+            else
+            {
+                if (depth < ExceptionStringBuilderMaxDepth)
+                {
+                    if (depth > 0)
+                    {
+                        s += "INNEREXCEPTION   " + depth + Environment.NewLine;
+                    }
+                    s += "MESSAGE        : " + ex.Message + Environment.NewLine;
+                    s += "SOURCE         : " + ex.Source + Environment.NewLine;
+                    s += "TARGETSITE     : " + ex.TargetSite + Environment.NewLine;
+                    s += "STACKTRACE     : " + Environment.NewLine + ex.StackTrace.ToString() + Environment.NewLine;
+                    if (ex.InnerException != null)
+                    {
+                        s += "-------------------------------------------------------" + Environment.NewLine;
+                        s += Environment.NewLine;
+                        depth++;
+                        try
+                        {
+                            GetExceptionString(ref s, depth, ex.InnerException);
+                        }
+                        catch
+                        {
+                            s += "EXCEPTIONERR   : There was an error loading this exception." + Environment.NewLine;
+                        }
+                    }
+                }
+            }
+        }
     }
 
 }

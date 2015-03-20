@@ -11,8 +11,11 @@ namespace AB.Data.Model
         where T : class
         where M : class
     {
-        void Add(bool logEnabled, params T[] items);
-        void Update(bool logEnabled, params T[] items);
-        void Remove(bool logEnabled, params T[] items);
+        void Add(bool loggerEnabled, params T[] items);
+        bool Add(bool loggerEnabled, ref string[] errors, ref string exceptionTrace, params T[] items);
+        void Update(bool loggerEnabled, params T[] items);
+        bool Update(bool loggerEnabled, ref string[] errors, ref string exceptionTrace, params T[] items);
+        void Remove(bool loggerEnabled, params T[] items);
+        bool Remove(bool loggerEnabled, ref string[] errors, ref string exceptionTrace, params T[] items);
     }
 }

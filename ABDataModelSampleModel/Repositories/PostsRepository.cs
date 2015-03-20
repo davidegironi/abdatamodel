@@ -9,7 +9,7 @@ namespace AB.DataModelSample.Model
     public class PostsRepository : GenericDataLoggedRepository<posts, ABDataModelSampleLoggedModel>
     {
         public PostsRepository() : base() { }
-
+        
         public override bool CanAdd(ref string[] errors, params posts[] items)
         {
             errors = new string[] { };
@@ -20,6 +20,8 @@ namespace AB.DataModelSample.Model
 
             foreach (posts item in items)
             {
+                //to not check external blogs_id key to throw exception
+
                 try
                 {
                     if (!Regex.Match(item.posts_title, @"^[a-zA-Z0-9_\.'-]*$", RegexOptions.IgnoreCase).Success

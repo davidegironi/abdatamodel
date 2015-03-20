@@ -17,10 +17,13 @@ namespace AB.Data.Model
     {
         IList<T> List(Func<T, bool> predicate, params Expression<Func<T, object>>[] navigationProperties);
         IList<T> List(params Expression<Func<T, object>>[] navigationProperties);
-        void Add(params T[] items);
-        void Update(params T[] items);
-        void Remove(params T[] items);
         T Find(params object[] keyValues);
+        void Add(params T[] items);
+        bool Add(ref string[] errors, ref string exceptionTrace, params T[] items);
+        void Update(params T[] items);
+        bool Update(ref string[] errors, ref string stringexceptionTrace, params T[] items);
+        void Remove(params T[] items);
+        bool Remove(ref string[] errors, ref string exceptionTrace, params T[] items);
         bool CanAdd(ref string[] errors, params T[] items);
         bool CanAdd(params T[] items);
         bool CanUpdate(ref string[] errors, params T[] items);
