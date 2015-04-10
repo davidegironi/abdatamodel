@@ -413,11 +413,13 @@ namespace AB.Data.Model
         /// <summary>
         /// Remove entities from context, do check actions, never throw exceptions, if any raised build the exception string
         /// </summary>
+        /// <param name="checkForeingKeys"></param>
+        /// <param name="excludedForeingKeys"></param>
         /// <param name="errors"></param>
         /// <param name="exceptionTrace"></param>
         /// <param name="items"></param>
         /// <returns></returns>
-        public bool Remove(ref string[] errors, ref string exceptionTrace, params T[] items)
+        public bool Remove(bool checkForeingKeys, string[] excludedForeingKeys, ref string[] errors, ref string exceptionTrace, params T[] items)
         {
             bool ret = false;
             exceptionTrace = "";
@@ -425,7 +427,12 @@ namespace AB.Data.Model
             try
             {
                 //check if item can be removed
-                if (CanRemove(ref errors, items))
+                bool canRemove = false;
+                if(excludedForeingKeys == null)
+                    canRemove = CanRemove(checkForeingKeys, ref errors, items);
+                else
+                    canRemove = CanRemove(checkForeingKeys, excludedForeingKeys, ref errors, items);
+                if (canRemove)
                 {
                     try
                     {
@@ -461,6 +468,31 @@ namespace AB.Data.Model
             }
 
             return ret;
+        }
+
+        /// <summary>
+        /// Remove entities from context, do check actions, never throw exceptions, if any raised build the exception string
+        /// </summary>
+        /// <param name="checkForeingKeys"></param>
+        /// <param name="errors"></param>
+        /// <param name="exceptionTrace"></param>
+        /// <param name="items"></param>
+        /// <returns></returns>
+        public bool Remove(bool checkForeingKeys, ref string[] errors, ref string exceptionTrace, params T[] items)
+        {
+            return Remove(checkForeingKeys, null, ref errors, ref exceptionTrace, items);
+        }
+
+        /// <summary>
+        /// Remove entities from context, do check actions, never throw exceptions, if any raised build the exception string
+        /// </summary>
+        /// <param name="errors"></param>
+        /// <param name="exceptionTrace"></param>
+        /// <param name="items"></param>
+        /// <returns></returns>
+        public bool Remove(ref string[] errors, ref string exceptionTrace, params T[] items)
+        {
+            return Remove(true, ref errors, ref exceptionTrace, items);
         }
 
         /// <summary>
@@ -771,6 +803,7 @@ namespace AB.Data.Model
                 }
             }
         }
+
     }
 
 }

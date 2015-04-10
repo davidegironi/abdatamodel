@@ -356,11 +356,13 @@ namespace AB.Data.Model
         /// Remove items and eventually log changes, do check actions, never throw exceptions, if any raised build the exception string
         /// </summary>
         /// <param name="loggerEnabled"></param>
+        /// <param name="checkForeingKeys"></param>
+        /// <param name="excludedForeingKeys"></param>
         /// <param name="errors"></param>
         /// <param name="exceptionTrace"></param>
         /// <param name="items"></param>
         /// <returns></returns>
-        public bool Remove(bool loggerEnabled, ref string[] errors, ref string exceptionTrace, params T[] items)
+        public bool Remove(bool loggerEnabled, bool checkForeingKeys, string[] excludedForeingKeys, ref string[] errors, ref string exceptionTrace, params T[] items)
         {
             bool ret = false;
             exceptionTrace = "";
@@ -368,7 +370,12 @@ namespace AB.Data.Model
             try
             {
                 //check if items can be removed
-                if (CanRemove(ref errors, items))
+                bool canRemove = false;
+                if (excludedForeingKeys == null)
+                    canRemove = CanRemove(checkForeingKeys, ref errors, items);
+                else
+                    canRemove = CanRemove(checkForeingKeys, excludedForeingKeys, ref errors, items);
+                if (canRemove)
                 {
                     try
                     {

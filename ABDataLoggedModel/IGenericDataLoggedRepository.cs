@@ -16,6 +16,6 @@ namespace AB.Data.Model
         void Update(bool loggerEnabled, params T[] items);
         bool Update(bool loggerEnabled, ref string[] errors, ref string exceptionTrace, params T[] items);
         void Remove(bool loggerEnabled, params T[] items);
-        bool Remove(bool loggerEnabled, ref string[] errors, ref string exceptionTrace, params T[] items);
+        bool Remove(bool loggerEnabled, bool checkForeingKeys, string[] excludedForeingKeys, ref string[] errors, ref string exceptionTrace, params T[] items);
     }
 }
