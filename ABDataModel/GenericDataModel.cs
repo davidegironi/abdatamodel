@@ -10,7 +10,7 @@ using System.Reflection;
 
 namespace AB.Data.Model
 {
-    public class GenericDataModel
+    public partial class GenericDataModel
     {
         /// <summary>
         /// Get or Set context Type
@@ -33,6 +33,11 @@ namespace AB.Data.Model
         protected object _baseModel = null;
 
         /// <summary>
+        /// Language helper
+        /// </summary>
+        public GenericDataModelLanguageHelper LanguageHelper { get; private set; }
+
+        /// <summary>
         /// Initialize the Model
         /// </summary>
         /// <param name="loadExtCalls"></param>
@@ -44,6 +49,9 @@ namespace AB.Data.Model
             ContextType = contextType;
             ContextParameters = contextParameters;
             _baseModel = this;
+
+            // instantiate the language helper
+            LanguageHelper = new GenericDataModelLanguageHelper(this);
 
             // instantiate Repositories
             foreach (PropertyInfo prop in this.GetType().GetProperties())

@@ -9,7 +9,16 @@ namespace AB.DataModelSample.Model
     public class PostsRepository : GenericDataLoggedRepository<posts, ABDataModelSampleLoggedModel>
     {
         public PostsRepository() : base() { }
-        
+
+        public class PostsRepositoryLanguage : IGenericDataRepositoryLanguage
+        {
+            public string postRepositoryE001 = "Post title may contain letters (a-z, A-Z), numbers (0-9), dashes (-), underscores (_) and periods (.). It should be 1 to 128 lenght.";
+            public string postRepositoryE002 = "Post title could not be empty.";
+            public string postRepositoryE003 = "Post already inserted.";
+        }
+
+        public PostsRepositoryLanguage language = new PostsRepositoryLanguage();
+
         public override bool CanAdd(ref string[] errors, params posts[] items)
         {
             errors = new string[] { };
@@ -30,13 +39,13 @@ namespace AB.DataModelSample.Model
                     )
                     {
                         ret = false;
-                        errors = errors.Concat(new string[] { "Post title may contain letters (a-z, A-Z), numbers (0-9), dashes (-), underscores (_) and periods (.). It should be 1 to 128 lenght." }).ToArray();
+                        errors = errors.Concat(new string[] { language.postRepositoryE001 }).ToArray();
                     }
                 }
                 catch
                 {
                     ret = false;
-                    errors = errors.Concat(new string[] { "Post title could not be empty." }).ToArray();
+                    errors = errors.Concat(new string[] { language.postRepositoryE002 }).ToArray();
                 }
 
                 if (ret)
@@ -44,7 +53,7 @@ namespace AB.DataModelSample.Model
                     if (List(r => r.posts_title == item.posts_title).Count() > 0)
                     {
                         ret = false;
-                        errors = errors.Concat(new string[] { "Post already inserted." }).ToArray();
+                        errors = errors.Concat(new string[] { language.postRepositoryE003 }).ToArray();
                     }
                 }
 

@@ -29,7 +29,7 @@ namespace AB.Data.Model
         /// private LoggerEnabled
         /// </summary>
         private bool _loggerEnabled = false;
-
+        
         /// <summary>
         /// Enable or disable logging function for all Repositories
         /// </summary>

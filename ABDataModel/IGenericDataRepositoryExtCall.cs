@@ -5,9 +5,6 @@
 // Please refer to LICENSE file for licensing information.
 #endregion
 
-using System;
-using System.Reflection;
-
 namespace AB.Data.Model
 {
     public interface IGenericDataRepositoryExtCall

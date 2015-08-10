@@ -23,6 +23,12 @@ namespace AB.DataModelSample.Model.Test
             //disable log for all
             samplemodel.LoggerEnabled = false;
 
+            //load language from file
+            samplemodel.LanguageHelper.LoadFromFile(GenericDataModel.GenericDataModelLanguageHelper.DefaultLanguageFilename);
+
+            //test the build of a language file
+            samplemodel.LanguageHelper.WriteToFile(GenericDataModel.GenericDataModelLanguageHelper.DefaultLanguageFilename);
+
             AddTestData();
         }
 
@@ -54,6 +60,14 @@ namespace AB.DataModelSample.Model.Test
             _blogs.blogs_title = "Blog1";
             _blogs.blogs_description = "test description";
             samplemodel.Blogs.Add(true, _blogs); //force this log
+        }
+
+        [Test]
+        public void LanguageTest1()
+        {
+            Assert.That(samplemodel.Blogs.languageBase.foreingKeyErrorRaised, Is.EqualTo("-Foreing keys constraint raised on: \"{0}\""));
+            Assert.That(samplemodel.Posts.languageBase.foreingKeyErrorRaised, Is.EqualTo("-2Foreing keys constraint raised on: \"{0}\""));
+            Assert.That(samplemodel.Posts.language.postRepositoryE002, Is.EqualTo("-Post title could not be empty."));
         }
 
         [Test]

@@ -18,7 +18,6 @@ namespace AB.Data.Model
         where T : class
         where M : class
     {
-
         /// <summary>
         /// Get or Set if the logger is enabled by default
         /// </summary>
@@ -28,8 +27,7 @@ namespace AB.Data.Model
         /// Get or Set the ABLoggerSQLEntity instance
         /// </summary>
         public ABLoggerSQLEntity LoggerSQLEntity { get; set; }
-
-
+        
         /// <summary>
         /// Instantiate the data repository, you must call the Initialize method
         /// </summary>

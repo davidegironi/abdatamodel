@@ -9,15 +9,11 @@ using System;
 using System.Collections.Generic;
 using System.Data.Entity;
 using System.Data.Entity.Core.Metadata.Edm;
-using System.Data.Entity.Core.Objects;
-using System.Data.Entity.Core.Objects.DataClasses;
 using System.Data.Entity.Infrastructure;
 using System.Data.Entity.Validation;
 using System.IO;
 using System.Linq;
 using System.Linq.Expressions;
-using System.Reflection;
-using System.Runtime.Serialization;
 
 namespace AB.Data.Model
 {
@@ -44,6 +40,11 @@ namespace AB.Data.Model
         /// Get or Set caller of this class
         /// </summary>
         protected internal M BaseModel { get; private set; }
+
+        /// <summary>
+        /// Repository language
+        /// </summary>
+        public GenericDataRepositoryLanguageBase languageBase = new GenericDataRepositoryLanguageBase();
 
         /// <summary>
         /// ExtCalls container, list external methods to be called
@@ -130,7 +131,7 @@ namespace AB.Data.Model
                 catch { }
             }
         }
-
+                
         /// <summary>
         /// Get Entites from the context, using a predicate, eventually load related object using navigationProperties
         /// </summary>
@@ -738,7 +739,7 @@ namespace AB.Data.Model
                                 if (context.Entry(item).Collection(navigationProperty.Name).Query().GetEnumerator().MoveNext())
                                 {
                                     //add errors string
-                                    errors = errors.Concat(new string[] { "Foreing keys constraint raised on: \"" + navigationProperty.Name + "\"" }).ToArray();
+                                    errors = errors.Concat(new string[] { String.Format(languageBase.foreingKeyErrorRaised, navigationProperty.Name) }).ToArray();
                                 }
                             }
                             else if (member is DbReferenceEntry)
@@ -746,7 +747,7 @@ namespace AB.Data.Model
                                 if (context.Entry(item).Reference(navigationProperty.Name).Query().GetEnumerator().MoveNext())
                                 {
                                     //add errors string
-                                    errors = errors.Concat(new string[] { "Foreing keys constraint raised on: \"" + navigationProperty.Name + "\""}).ToArray();
+                                    errors = errors.Concat(new string[] { String.Format(languageBase.foreingKeyErrorRaised, navigationProperty.Name) }).ToArray();
                                 }
                             }
 
