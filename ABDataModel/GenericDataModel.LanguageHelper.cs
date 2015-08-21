@@ -268,7 +268,7 @@ namespace AB.Data.Model
                     try
                     {
                         string jsontext = new SimpleJsonFormatter(new JavaScriptSerializer().Serialize(language)).Format();
-                        File.WriteAllText(filename, jsontext);
+                        File.WriteAllText(filename, jsontext, Encoding.UTF8);
                         ret = true;
                     }
                     catch { }
