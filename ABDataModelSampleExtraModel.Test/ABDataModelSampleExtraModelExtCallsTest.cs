@@ -17,7 +17,7 @@ namespace AB.DataModelSampleExtra.Model.Test
 
         public ABDataModelSampleExtraModelExtCallsTest()
         { 
-            samplemodel = new ABDataModelSampleLoggedModel(true, true, ConfigurationManager.AppSettings["loggerSQLConnectionString"], "username", "ABDataModel.Test", "module", DateTime.UtcNow.AddMonths(6));
+            samplemodel = new ABDataModelSampleLoggedModel(true, true, ConfigurationManager.AppSettings["loggerSQLConnectionString"], "username", "ABDataModel.Test", "module", 180, false);
             samplemodelextra = new ABDataModelSampleExtraModel(true);
             
             ClearData();

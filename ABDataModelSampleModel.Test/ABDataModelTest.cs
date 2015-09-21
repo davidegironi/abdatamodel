@@ -18,7 +18,7 @@ namespace AB.DataModelSample.Model.Test
 
         public ABDataModelTest()
         {
-            samplemodel = new ABDataModelSampleLoggedModel(true, true, ConfigurationManager.AppSettings["loggerSQLConnectionString"], "username", "ABDataModel.Test", "module", DateTime.UtcNow.AddMonths(6));
+            samplemodel = new ABDataModelSampleLoggedModel(true, true, ConfigurationManager.AppSettings["loggerSQLConnectionString"], "username", "ABDataModel.Test", "module", 180, false);
 
             //disable log for all
             samplemodel.LoggerEnabled = false;
@@ -202,7 +202,7 @@ namespace AB.DataModelSample.Model.Test
 
             //setup logger with new module
             samplemodel.Logger.Module = "SetModel";
-            samplemodel.Logger.ExpirationDate = null;
+            samplemodel.Logger.ExpirationDays = null;
             samplemodel.Posts.Update(_posts);
 
             //disable log for posts

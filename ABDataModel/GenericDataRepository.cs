@@ -493,7 +493,7 @@ namespace AB.Data.Model
         /// <returns></returns>
         public bool Remove(ref string[] errors, ref string exceptionTrace, params T[] items)
         {
-            return Remove(true, ref errors, ref exceptionTrace, items);
+            return Remove(true, null, ref errors, ref exceptionTrace, items);
         }
 
         /// <summary>

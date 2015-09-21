@@ -68,9 +68,10 @@ namespace AB.Data.Model
         /// <param name="username"></param>
         /// <param name="application"></param>
         /// <param name="module"></param>
-        /// <param name="exprirationdate"></param>
-        /// <param name="exprirationdateisnotset"></param>
-        private void Initialize(bool loadExtCalls, Type contextType, object[] contextParameters, bool loggerEnabled, string loggerSQLConnectionString, string username, string application, string module, Nullable<DateTime> exprirationdate, bool exprirationdateisnotset)
+        /// <param name="exprirationdays"></param>
+        /// <param name="loggedrecordsexpiresonremove"></param>
+        /// <param name="exprirationdaysisnotset"></param>
+        private void Initialize(bool loadExtCalls, Type contextType, object[] contextParameters, bool loggerEnabled, string loggerSQLConnectionString, string username, string application, string module, Nullable<int> exprirationdays, bool loggedrecordsexpiresonremove, bool exprirationdaysisnotset)
         {
             // run the GenericDataModel initizer
             base.Initialize(loadExtCalls, contextType, contextParameters);
@@ -93,14 +94,14 @@ namespace AB.Data.Model
                         loggerSQLEntity = new ABLoggerSQLEntity(loggerSQLConnectionString, username, application);
                         loggerSQLEntity.Database = database;
                     }
-                    else if (exprirationdateisnotset)
+                    else if (exprirationdaysisnotset)
                     {
                         loggerSQLEntity = new ABLoggerSQLEntity(loggerSQLConnectionString, username, application, module);
                         loggerSQLEntity.Database = database;
                     }
                     else
                     {
-                        loggerSQLEntity = new ABLoggerSQLEntity(loggerSQLConnectionString, username, application, module, database, exprirationdate);
+                        loggerSQLEntity = new ABLoggerSQLEntity(loggerSQLConnectionString, username, application, module, database, exprirationdays);
                     }
                 }
 
@@ -120,8 +121,8 @@ namespace AB.Data.Model
                     var instance = Activator.CreateInstance(prop.PropertyType);
                     prop.SetValue(this, instance, null);
 
-                    object[] initializeParameters = new object[] { loadExtCalls, ContextType, ContextParameters, _baseModel, loggerEnabled, loggerSQLEntity };
-                    MethodInfo initialize = prop.PropertyType.GetMethod("Initialize", new Type[] { typeof(bool), typeof(Type), typeof(object[]), typeof(object), typeof(bool), typeof(ABLoggerSQLEntity) });
+                    object[] initializeParameters = new object[] { loadExtCalls, ContextType, ContextParameters, _baseModel, loggerEnabled, loggerSQLEntity, loggedrecordsexpiresonremove };
+                    MethodInfo initialize = prop.PropertyType.GetMethod("Initialize", new Type[] { typeof(bool), typeof(Type), typeof(object[]), typeof(object), typeof(bool), typeof(ABLoggerSQLEntity), typeof(bool) });
                     initialize.Invoke(prop.GetValue(this, null), initializeParameters);
                 }
             }
@@ -139,10 +140,10 @@ namespace AB.Data.Model
         /// <param name="username"></param>
         /// <param name="application"></param>
         /// <param name="module"></param>
-        /// <param name="exprirationdate"></param>
-        public void Initialize(bool loadExtCalls, Type contextType, object[] contextParameters, bool loggerEnabled, string loggerSQLConnectionString, string username, string application, string module, Nullable<DateTime> exprirationdate)
+        /// <param name="exprirationdays"></param>
+        public void Initialize(bool loadExtCalls, Type contextType, object[] contextParameters, bool loggerEnabled, string loggerSQLConnectionString, string username, string application, string module, Nullable<int> exprirationdays, bool loggedrecordsexpiresonremove)
         {
-            Initialize(loadExtCalls, contextType, contextParameters, loggerEnabled, loggerSQLConnectionString, username, application, module, exprirationdate, false);
+            Initialize(loadExtCalls, contextType, contextParameters, loggerEnabled, loggerSQLConnectionString, username, application, module, exprirationdays, loggedrecordsexpiresonremove, false);
         }
 
         /// <summary>

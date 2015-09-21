@@ -27,7 +27,12 @@ namespace AB.Data.Model
         /// Get or Set the ABLoggerSQLEntity instance
         /// </summary>
         public ABLoggerSQLEntity LoggerSQLEntity { get; set; }
-        
+
+        /// <summary>
+        /// Get or Set the logger expiration mode
+        /// </summary>
+        public bool LoggerRecordsExpiresOnRemove { get; set; }
+
         /// <summary>
         /// Instantiate the data repository, you must call the Initialize method
         /// </summary>
@@ -36,6 +41,7 @@ namespace AB.Data.Model
         {
             LoggerEnabled = false;
             LoggerSQLEntity = null;
+            LoggerRecordsExpiresOnRemove = false;
         }
 
         /// <summary>
@@ -50,6 +56,7 @@ namespace AB.Data.Model
         {
             LoggerEnabled = false;
             LoggerSQLEntity = null;
+            LoggerRecordsExpiresOnRemove = false;
         }
 
         /// <summary>
@@ -61,11 +68,13 @@ namespace AB.Data.Model
         /// <param name="baseModel"></param>
         /// <param name="loggerEnabled"></param>
         /// <param name="loggerSQLEntity"></param>
-        public GenericDataLoggedRepository(bool loadExtCalls, Type contextType, object[] contextParameters, object baseModel, bool loggerEnabled, ABLoggerSQLEntity loggerSQLEntity)
+        /// <param name="loggerRecordsExpiresOnRemove"></param>
+        public GenericDataLoggedRepository(bool loadExtCalls, Type contextType, object[] contextParameters, object baseModel, bool loggerEnabled, ABLoggerSQLEntity loggerSQLEntity, bool loggerRecordsExpiresOnRemove)
             : base(loadExtCalls, contextType, contextParameters, baseModel)
         {
             LoggerEnabled = loggerEnabled;
             LoggerSQLEntity = loggerSQLEntity;
+            LoggerRecordsExpiresOnRemove = loggerRecordsExpiresOnRemove;
         }
 
         /// <summary>
@@ -77,12 +86,14 @@ namespace AB.Data.Model
         /// <param name="baseModel"></param>
         /// <param name="loggerEnabled"></param>
         /// <param name="loggerSQLEntity"></param>
-        public void Initialize(bool loadExtCalls, Type contextType, object[] contextParameters, object baseModel, bool loggerEnabled, ABLoggerSQLEntity loggerSQLEntity)
+        /// <param name="loggerRecordsExpiresOnRemove"></param>
+        public void Initialize(bool loadExtCalls, Type contextType, object[] contextParameters, object baseModel, bool loggerEnabled, ABLoggerSQLEntity loggerSQLEntity, bool loggerRecordsExpiresOnRemove)
         {
             base.Initialize(loadExtCalls, contextType, contextParameters, baseModel);
 
             LoggerEnabled = loggerEnabled;
             LoggerSQLEntity = loggerSQLEntity;
+            LoggerRecordsExpiresOnRemove = loggerRecordsExpiresOnRemove;
         }
 
         /// <summary>
@@ -90,7 +101,7 @@ namespace AB.Data.Model
         /// </summary>
         /// <param name="loggerEnabled"></param>
         /// <param name="items"></param>
-        public void Add(bool loggerEnabled, params T[] items)
+        public virtual void Add(bool loggerEnabled, params T[] items)
         {
             List<ABLoggerSQLEntity.EntitiesToLogCollection> entitesToLog = new List<ABLoggerSQLEntity.EntitiesToLogCollection>();
 
@@ -121,7 +132,7 @@ namespace AB.Data.Model
                         context.Set<T>().Attach(item);
                     }
                     //do log
-                    LoggerSQLEntity.LogEntities(context, entitesToLog.ToArray());
+                    LoggerSQLEntity.LogEntities(context, entitesToLog.ToArray(), (LoggerRecordsExpiresOnRemove ? (Nullable<DateTime>)null : (LoggerSQLEntity.ExpirationDays != null ? DateTime.Now.AddDays((int)LoggerSQLEntity.ExpirationDays) : DateTime.Now.AddDays(ABLoggerSQL.DefaultExpirationDays))));
                     foreach (T item in items)
                     {
                         //detach the item to context
@@ -186,10 +197,22 @@ namespace AB.Data.Model
         }
 
         /// <summary>
+        /// Add entities to context, do check actions, never throw exceptions, if any raised build the exception string
+        /// </summary>
+        /// <param name="errors"></param>
+        /// <param name="exceptionTrace"></param>
+        /// <param name="items"></param>
+        /// <returns></returns>
+        public new bool Add(ref string[] errors, ref string exceptionTrace, params T[] items)
+        {
+            return this.Add(LoggerEnabled, ref errors, ref exceptionTrace, items);
+        }
+
+        /// <summary>
         /// Add items, log if default loggerEnabled is true
         /// </summary>
         /// <param name="items"></param>
-        public override void Add(params T[] items)
+        public new void Add(params T[] items)
         {
             this.Add(LoggerEnabled, items);
         }
@@ -199,7 +222,7 @@ namespace AB.Data.Model
         /// </summary>
         /// <param name="loggerEnabled"></param>
         /// <param name="items"></param>
-        public void Update(bool loggerEnabled, params T[] items)
+        public virtual void Update(bool loggerEnabled, params T[] items)
         {
             List<ABLoggerSQLEntity.EntitiesToLogCollection> entitesToLog = new List<ABLoggerSQLEntity.EntitiesToLogCollection>();
 
@@ -231,7 +254,7 @@ namespace AB.Data.Model
                         context.Set<T>().Attach(item);
                     }
                     //do log
-                    LoggerSQLEntity.LogEntities(context, entitesToLog.ToArray());
+                    LoggerSQLEntity.LogEntities(context, entitesToLog.ToArray(), (LoggerRecordsExpiresOnRemove ? (Nullable<DateTime>)null : (LoggerSQLEntity.ExpirationDays != null ? DateTime.Now.AddDays((int)LoggerSQLEntity.ExpirationDays) : DateTime.Now.AddDays(ABLoggerSQL.DefaultExpirationDays))));
                     foreach (T item in items)
                     {
                         //detach the item to context
@@ -262,7 +285,7 @@ namespace AB.Data.Model
                     try
                     {
                         //try to update items
-                        Add(loggerEnabled, items);
+                        Update(loggerEnabled, items);
                         ret = true;
                     }
                     catch (Exception ex)
@@ -296,10 +319,22 @@ namespace AB.Data.Model
         }
 
         /// <summary>
+        /// Updates context entities, do check actions, never throw exceptions, if any raised build the exception string
+        /// </summary>
+        /// <param name="errors"></param>
+        /// <param name="exceptionTrace"></param>
+        /// <param name="items"></param>
+        /// <returns></returns>
+        public new bool Update(ref string[] errors, ref string exceptionTrace, params T[] items)
+        {
+            return this.Update(LoggerEnabled, ref errors, ref exceptionTrace, items);
+        }
+
+        /// <summary>
         /// Update items, log if default loggerEnabled is true
         /// </summary>
         /// <param name="items"></param>
-        public override void Update(params T[] items)
+        public new void Update(params T[] items)
         {
             this.Update(LoggerEnabled, items);
         }
@@ -309,7 +344,7 @@ namespace AB.Data.Model
         /// </summary>
         /// <param name="loggerEnabled"></param>
         /// <param name="items"></param>
-        public void Remove(bool loggerEnabled, params T[] items)
+        public virtual void Remove(bool loggerEnabled, params T[] items)
         {
             List<ABLoggerSQLEntity.EntitiesToLogCollection> entitesToLog = new List<ABLoggerSQLEntity.EntitiesToLogCollection>();
 
@@ -345,6 +380,20 @@ namespace AB.Data.Model
                     {
                         //detach the item to context
                         context.Set<T>().Remove(item);
+                    }
+                }
+
+                //eventually make expire all records
+                if(LoggerRecordsExpiresOnRemove)
+                {
+                    foreach (T item in items)
+                    {
+                        //attach the item to context
+                        IEnumerable<LoggerSQL> logs = GetLogs(item);
+                        foreach(LoggerSQL log in logs)
+                        {
+                            LoggerSQLEntity.UpdateExpirationDate(log._idstring, (LoggerSQLEntity.ExpirationDays != null ? DateTime.Now.AddDays((int)LoggerSQLEntity.ExpirationDays) : DateTime.Now.AddDays(ABLoggerSQL.DefaultExpirationDays)));
+                        }
                     }
                 }
             }
@@ -412,10 +461,49 @@ namespace AB.Data.Model
         }
 
         /// <summary>
+        /// Remove entities from context, do check actions, never throw exceptions, if any raised build the exception string
+        /// </summary>
+        /// <param name="checkForeingKeys"></param>
+        /// <param name="excludedForeingKeys"></param>
+        /// <param name="errors"></param>
+        /// <param name="exceptionTrace"></param>
+        /// <param name="items"></param>
+        /// <returns></returns>
+        public new bool Remove(bool checkForeingKeys, string[] excludedForeingKeys, ref string[] errors, ref string exceptionTrace, params T[] items)
+        {
+            return Remove(LoggerEnabled, checkForeingKeys, excludedForeingKeys, ref errors, ref exceptionTrace, items);
+        }
+
+        /// <summary>
+        /// Remove entities from context, do check actions, never throw exceptions, if any raised build the exception string
+        /// </summary>
+        /// <param name="checkForeingKeys"></param>
+        /// <param name="errors"></param>
+        /// <param name="exceptionTrace"></param>
+        /// <param name="items"></param>
+        /// <returns></returns>
+        public new bool Remove(bool checkForeingKeys, ref string[] errors, ref string exceptionTrace, params T[] items)
+        {
+            return Remove(LoggerEnabled, checkForeingKeys, null, ref errors, ref exceptionTrace, items);
+        }
+
+        /// <summary>
+        /// Remove entities from context, do check actions, never throw exceptions, if any raised build the exception string
+        /// </summary>
+        /// <param name="errors"></param>
+        /// <param name="exceptionTrace"></param>
+        /// <param name="items"></param>
+        /// <returns></returns>
+        public new bool Remove(ref string[] errors, ref string exceptionTrace, params T[] items)
+        {
+            return Remove(LoggerEnabled, true, null, ref errors, ref exceptionTrace, items);
+        }
+
+        /// <summary>
         /// Remove items, log if default loggerEnabled is true
         /// </summary>
         /// <param name="items"></param>
-        public override void Remove(params T[] items)
+        public new void Remove(params T[] items)
         {
             this.Remove(LoggerEnabled, items);
         }
