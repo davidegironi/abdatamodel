@@ -53,7 +53,26 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="GenericDataModel.LanguageHelper.cs" />
+    <Compile Include="GenericDataOrder.cs" />
+    <Compile Include="GenericDataRepository.Any.cs" />
+    <Compile Include="GenericDataRepository.Average.cs" />
+    <Compile Include="GenericDataRepository.CanUpdate.cs" />
+    <Compile Include="GenericDataRepository.CanRemove.cs" />
+    <Compile Include="GenericDataRepository.CanAdd.cs" />
+    <Compile Include="GenericDataRepository.Count.cs" />
+    <Compile Include="GenericDataRepository.FirstOrDefault.cs" />
+    <Compile Include="GenericDataRepository.LongCount.cs" />
+    <Compile Include="GenericDataRepository.Max.cs" />
+    <Compile Include="GenericDataRepository.Min.cs" />
+    <Compile Include="GenericDataRepository.Order.cs" />
+    <Compile Include="GenericDataRepository.Sum.cs" />
+    <Compile Include="GenericDataRepository.Update.cs" />
+    <Compile Include="GenericDataRepository.Find.cs" />
+    <Compile Include="GenericDataRepository.Remove.cs" />
+    <Compile Include="GenericDataRepository.Add.cs" />
+    <Compile Include="GenericDataRepository.List.cs" />
     <Compile Include="GenericDataRepositoryLanguageBase.cs" />
+    <Compile Include="IGenericDataOrder.cs" />
     <Compile Include="IGenericDataRepositoryHelper.cs" />
     <Compile Include="GenericDataRepositoryHelper.cs" />
     <Compile Include="Helpers\ABDataTableUtils.cs" />

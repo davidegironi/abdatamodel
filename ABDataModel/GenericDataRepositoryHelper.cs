@@ -75,7 +75,7 @@ namespace AB.Data.Model
             }
             return ret;
         }
-        
+
         /// <summary>
         /// Get primary keys of an entity
         /// </summary>

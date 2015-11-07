@@ -5,11 +5,11 @@
 // Please refer to LICENSE file for licensing information.
 #endregion
 
+using AB.Logger;
 using System;
 using System.Data.Entity;
 using System.Data.SqlClient;
 using System.Reflection;
-using AB.Logger;
 
 namespace AB.Data.Model
 {
@@ -29,7 +29,7 @@ namespace AB.Data.Model
         /// private LoggerEnabled
         /// </summary>
         private bool _loggerEnabled = false;
-        
+
         /// <summary>
         /// Enable or disable logging function for all Repositories
         /// </summary>
@@ -56,7 +56,7 @@ namespace AB.Data.Model
                 }
             }
         }
-        
+
         /// <summary>
         /// Initialize the model
         /// </summary>
@@ -127,7 +127,6 @@ namespace AB.Data.Model
                 }
             }
         }
-
 
         /// <summary>
         /// Initialize the Model

@@ -1,18 +1,14 @@
-﻿using System;
-using System.Linq;
-using System.Collections.Generic;
-using NUnit.Framework;
-using AB.DataModelSample.Model;
-using System.Configuration;
+﻿using AB.Data.Model.Helpers;
 using AB.DataModelSample.Model.Entity;
-using System.Data.SqlClient;
-using System.Linq.Expressions;
-using AB.Data.Model;
-using AB.Data.Model.Helpers;
+using NUnit.Framework;
+using System;
+using System.Collections.Generic;
 using System.Data;
-using System.Xml.Serialization;
 using System.IO;
+using System.Linq;
+using System.Linq.Expressions;
 using System.Text;
+using System.Xml.Serialization;
 
 namespace AB.DataModelSample.Model.Test
 {
@@ -29,14 +25,14 @@ namespace AB.DataModelSample.Model.Test
 
             //add post
             _posts = new posts();
-            _posts.blogs_id = samplemodel.Blogs.List(a => a.blogs_title == "Blog1").FirstOrDefault().blogs_id;
+            _posts.blogs_id = samplemodel.Blogs.FirstOrDefault(a => a.blogs_title == "Blog1").blogs_id;
             _posts.posts_title = "Post3";
             _posts.posts_text = "test text 1";
             _posts.posts_username = "username";
             _posts.posts_email = "username@email.com";
             samplemodel.Posts.Add(_posts);
             _posts = new posts();
-            _posts.blogs_id = samplemodel.Blogs.List(a => a.blogs_title == "Blog1").FirstOrDefault().blogs_id;
+            _posts.blogs_id = samplemodel.Blogs.FirstOrDefault(a => a.blogs_title == "Blog1").blogs_id;
             _posts.posts_title = "Post4";
             _posts.posts_text = "test text 4";
             _posts.posts_username = "username";
@@ -46,14 +42,14 @@ namespace AB.DataModelSample.Model.Test
             predicate = ABPredicateBuilder.True<posts>();
             predicate = predicate.And(r => r.posts_title == "Post3");
             predicate = predicate.And(r => r.posts_username == "username");
-            posts = samplemodel.Posts.List(predicate.Compile()).ToList();
+            posts = samplemodel.Posts.List(predicate).ToList();
             Assert.That(posts.Count, Is.EqualTo(1));
 
             predicate = ABPredicateBuilder.True<posts>();
             predicate = predicate.And(r => r.posts_title == "Post3");
             predicate = predicate.And(r => r.posts_username == "username");
             predicate = predicate.And(r => r.posts_email == "username@email.com0");
-            posts = samplemodel.Posts.List(predicate.Compile()).ToList();
+            posts = samplemodel.Posts.List(predicate).ToList();
             Assert.That(posts.Count, Is.EqualTo(0));
 
             predicate = ABPredicateBuilder.True<posts>();
@@ -61,7 +57,7 @@ namespace AB.DataModelSample.Model.Test
             predicateor = predicateor.Or(r => r.posts_title == "Post4");
             predicateor = predicateor.Or(r => r.posts_title == "Post3");
             predicate = predicate.And(predicateor);
-            posts = samplemodel.Posts.List(predicate.Compile()).ToList();
+            posts = samplemodel.Posts.List(predicate).ToList();
             Assert.That(posts.Count, Is.EqualTo(2));
 
             predicate = ABPredicateBuilder.True<posts>();
@@ -70,16 +66,18 @@ namespace AB.DataModelSample.Model.Test
             predicateor = predicateor.Or(r => r.posts_title == "Post3");
             predicate = predicate.And(predicateor);
             predicate = predicate.And(r => r.posts_title == "Post3");
-            posts = samplemodel.Posts.List(predicate.Compile()).ToList();
+            posts = samplemodel.Posts.List(predicate).ToList();
             Assert.That(posts.Count, Is.EqualTo(1));
         }
 
-        private class Post {
+        private class Post
+        {
             public int posts_id { get; set; }
             public string posts_name { get; set; }
             public string posts_description { get; set; }
         }
-        private class VPost {
+        private class VPost
+        {
             public string posts_name { get; set; }
         }
 
@@ -87,13 +85,15 @@ namespace AB.DataModelSample.Model.Test
         public void ABDataTableUtils_ToDataTable1()
         {
             List<Post> posts = new List<Post>();
-            posts.Add(new Post() {
-                posts_id = 1, 
+            posts.Add(new Post()
+            {
+                posts_id = 1,
                 posts_name = "Post1",
                 posts_description = "test description"
             });
-            posts.Add(new Post() {
-                posts_id = 2, 
+            posts.Add(new Post()
+            {
+                posts_id = 2,
                 posts_name = "Post2",
                 posts_description = "test description"
             });
@@ -114,7 +114,7 @@ namespace AB.DataModelSample.Model.Test
 
             Assert.That(actual, Is.EqualTo(expected));
         }
-        
+
     }
 
 

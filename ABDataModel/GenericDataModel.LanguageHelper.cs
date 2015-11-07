@@ -6,12 +6,12 @@
 #endregion
 
 using System;
-using System.Linq;
 using System.Collections.Generic;
-using System.Reflection;
-using System.Web.Script.Serialization;
 using System.IO;
+using System.Linq;
+using System.Reflection;
 using System.Text;
+using System.Web.Script.Serialization;
 
 namespace AB.Data.Model
 {
@@ -163,7 +163,7 @@ namespace AB.Data.Model
                 //set repository text
                 foreach (PropertyInfo genericdatarepository in _sender.GetType().GetProperties())
                 {
-                    if (genericdatarepository.PropertyType.BaseType.Name.ToString().StartsWith("GenericDataRepository")||
+                    if (genericdatarepository.PropertyType.BaseType.Name.ToString().StartsWith("GenericDataRepository") ||
                         genericdatarepository.PropertyType.BaseType.Name.ToString().StartsWith("GenericDataLoggedRepository"))
                     {
                         object genericdatarepositoryinstance = genericdatarepository.GetValue(_sender, null);

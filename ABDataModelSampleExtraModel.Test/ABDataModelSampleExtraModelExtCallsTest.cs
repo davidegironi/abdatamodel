@@ -1,10 +1,7 @@
-﻿using System;
-using System.Linq;
-using System.Collections.Generic;
+﻿using AB.DataModelSample.Model;
+using AB.DataModelSample.Model.Entity;
 using NUnit.Framework;
 using System.Configuration;
-using AB.DataModelSample.Model.Entity;
-using AB.DataModelSample.Model;
 using System.Data.SqlClient;
 
 namespace AB.DataModelSampleExtra.Model.Test
@@ -16,10 +13,10 @@ namespace AB.DataModelSampleExtra.Model.Test
         ABDataModelSampleExtraModel samplemodelextra = null;
 
         public ABDataModelSampleExtraModelExtCallsTest()
-        { 
+        {
             samplemodel = new ABDataModelSampleLoggedModel(true, true, ConfigurationManager.AppSettings["loggerSQLConnectionString"], "username", "ABDataModel.Test", "module", 180, false);
             samplemodelextra = new ABDataModelSampleExtraModel(true);
-            
+
             ClearData();
         }
 
@@ -49,14 +46,14 @@ namespace AB.DataModelSampleExtra.Model.Test
             _tags.tags_name = "Tag4";
             samplemodel.Tags.Add(_tags);
 
-            Assert.That(samplemodelextra.TagsExtra.List().Count(), Is.EqualTo(1));
-            Assert.That(samplemodelextra.TagsExtraDetached.List().Count(), Is.EqualTo(1));
+            Assert.That(samplemodelextra.TagsExtra.Count(), Is.EqualTo(1));
+            Assert.That(samplemodelextra.TagsExtraDetached.Count(), Is.EqualTo(1));
             Assert.IsFalse(samplemodel.Tags.CanRemove(_tags));
 
             samplemodel.Tags.Remove(_tags);
-            
-            Assert.That(samplemodelextra.TagsExtra.List().Count(), Is.EqualTo(0));
-            Assert.That(samplemodelextra.TagsExtraDetached.List().Count(), Is.EqualTo(0));
+
+            Assert.That(samplemodelextra.TagsExtra.Count(), Is.EqualTo(0));
+            Assert.That(samplemodelextra.TagsExtraDetached.Count(), Is.EqualTo(0));
 
             Assert.IsTrue(samplemodel.Tags.CanRemove(_tags));
         }

@@ -1,14 +1,7 @@
-﻿#region License
-// Copyright (c) 2014 AvioBrain
-//                    Davide Gironi
-//
-// Please refer to LICENSE file for licensing information.
-#endregion
-
+﻿using AB.DataModelSampleExtra.Model;
+using AB.DataModelSampleExtra.Model.Entity;
 using System;
 using System.Linq;
-using AB.DataModelSampleExtra.Model;
-using AB.DataModelSampleExtra.Model.Entity;
 
 namespace AB.Data.Model.ExtCall
 {
@@ -63,13 +56,13 @@ namespace AB.Data.Model.ExtCall
                 {
                     int tags_id = (int)item.GetType().GetProperty("tags_id").GetValue(item, null);
 
-                    if (abdatamodelsampleextramodel.TagsExtra.List(r => r.tags_id == tags_id).Count > 0)
+                    if (abdatamodelsampleextramodel.TagsExtra.Any(r => r.tags_id == tags_id))
                     {
                         errors = errors.Concat(new string[] { "Foreing key on TagsExtra." }).ToArray();
                         ret = false;
                     }
 
-                    if (abdatamodelsampleextramodel.TagsExtraDetached.List(r => r.tags_id == tags_id).Count > 0)
+                    if (abdatamodelsampleextramodel.TagsExtraDetached.Any(r => r.tags_id == tags_id))
                     {
                         errors = errors.Concat(new string[] { "Foreing key on TagsExtraDetached." }).ToArray();
                         ret = false;
@@ -133,6 +126,6 @@ namespace AB.Data.Model.ExtCall
                 abdatamodelsampleextramodel.TagsExtraDetached.Remove(abdatamodelsampleextramodel.TagsExtraDetached.List(r => r.tags_id == tags_id).ToArray());
             }
         }
-        
+
     }
 }

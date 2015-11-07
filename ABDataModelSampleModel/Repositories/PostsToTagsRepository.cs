@@ -1,6 +1,6 @@
-﻿using System.Linq;
-using AB.Data.Model;
+﻿using AB.Data.Model;
 using AB.DataModelSample.Model.Entity;
+using System.Linq;
 
 namespace AB.DataModelSample.Model
 {
@@ -61,7 +61,7 @@ namespace AB.DataModelSample.Model
                     ret = false;
                     errors = errors.Concat(new string[] { "A Tag must be selected." }).ToArray();
                 }
-                
+
                 if (!ret)
                     break;
             }

@@ -51,6 +51,5 @@ namespace AB.Data.Model.Helpers
 
             return table;
         }
-
     }
 }

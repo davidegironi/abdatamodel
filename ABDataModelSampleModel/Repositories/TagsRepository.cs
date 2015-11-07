@@ -1,5 +1,4 @@
 ﻿using AB.Data.Model;
-using AB.DataModelSample.Model;
 using AB.DataModelSample.Model.Entity;
 
 namespace AB.DataModelSample.Model

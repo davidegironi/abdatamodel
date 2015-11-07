@@ -1,8 +1,7 @@
-﻿using System.Linq;
-using System.Collections.Generic;
-using System.Text.RegularExpressions;
-using AB.Data.Model;
+﻿using AB.Data.Model;
 using AB.DataModelSample.Model.Entity;
+using System.Linq;
+using System.Text.RegularExpressions;
 
 namespace AB.DataModelSample.Model
 {
@@ -50,7 +49,7 @@ namespace AB.DataModelSample.Model
 
                 if (ret)
                 {
-                    if (List(r => r.posts_title == item.posts_title).Count() > 0)
+                    if (Any(r => r.posts_title == item.posts_title))
                     {
                         ret = false;
                         errors = errors.Concat(new string[] { language.postRepositoryE003 }).ToArray();

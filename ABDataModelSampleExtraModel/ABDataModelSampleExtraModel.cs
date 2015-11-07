@@ -1,13 +1,6 @@
-﻿#region License
-// Copyright (c) 2014 AvioBrain
-//                    Davide Gironi
-//
-// Please refer to LICENSE file for licensing information.
-#endregion
-
-using System;
-using AB.Data.Model;
+﻿using AB.Data.Model;
 using AB.DataModelSampleExtra.Model.Entity;
+using System;
 
 namespace AB.DataModelSampleExtra.Model
 {

@@ -71,6 +71,10 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="GenericDataLoggedRepository.GetLogs.cs" />
+    <Compile Include="GenericDataLoggedRepository.Remove.cs" />
+    <Compile Include="GenericDataLoggedRepository.Update.cs" />
+    <Compile Include="GenericDataLoggedRepository.Add.cs" />
     <Compile Include="GenericDataLoggedRepository.cs" />
     <Compile Include="GenericDataLoggedModel.cs" />
     <Compile Include="IGenericDataLoggedRepository.cs" />
