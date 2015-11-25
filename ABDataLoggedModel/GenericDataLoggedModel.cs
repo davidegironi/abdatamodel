@@ -23,7 +23,7 @@ namespace AB.Data.Model
         /// <summary>
         /// LoggerSQLEntity instance
         /// </summary>
-        protected ABLoggerSQLEntity loggerSQLEntity = null;
+        protected ABLoggerSQLEntity LoggerSQLEntity { get; private set; }
 
         /// <summary>
         /// private LoggerEnabled
@@ -76,42 +76,51 @@ namespace AB.Data.Model
             // run the GenericDataModel initizer
             base.Initialize(loadExtCalls, contextType, contextParameters);
 
-            try
+            if (loggerEnabled)
             {
-                // get the database name from connection String
-                string database = "";
-                using (var context = (DbContext)Activator.CreateInstance(ContextType, ContextParameters))
+                try
                 {
-                    string connectString = context.Database.Connection.ConnectionString.ToString();
-                    SqlConnectionStringBuilder builder = new SqlConnectionStringBuilder(connectString);
-                    database = builder.InitialCatalog;
-                }
+                    // get the database name from connection String
+                    string database = "";
+                    using (var context = (DbContext)Activator.CreateInstance(ContextType, ContextParameters))
+                    {
+                        string connectString = context.Database.Connection.ConnectionString.ToString();
+                        SqlConnectionStringBuilder builder = new SqlConnectionStringBuilder(connectString);
+                        database = builder.InitialCatalog;
+                    }
 
-                // initialize the Logger
-                {
+                    // initialize the Logger
                     if (module == null)
                     {
-                        loggerSQLEntity = new ABLoggerSQLEntity(loggerSQLConnectionString, username, application);
-                        loggerSQLEntity.Database = database;
+                        LoggerSQLEntity = new ABLoggerSQLEntity(loggerSQLConnectionString, username, application);
+                        LoggerSQLEntity.Database = database;
                     }
                     else if (exprirationdaysisnotset)
                     {
-                        loggerSQLEntity = new ABLoggerSQLEntity(loggerSQLConnectionString, username, application, module);
-                        loggerSQLEntity.Database = database;
+                        LoggerSQLEntity = new ABLoggerSQLEntity(loggerSQLConnectionString, username, application, module);
+                        LoggerSQLEntity.Database = database;
                     }
                     else
                     {
-                        loggerSQLEntity = new ABLoggerSQLEntity(loggerSQLConnectionString, username, application, module, database, exprirationdays);
+                        LoggerSQLEntity = new ABLoggerSQLEntity(loggerSQLConnectionString, username, application, module, database, exprirationdays);
                     }
-                }
 
-                // instantiate the miniSetter for the logger
-                Logger = new ABLoggerSQLMiniSetter(loggerSQLEntity);
+                    // instantiate the miniSetter for the logger
+                    Logger = new ABLoggerSQLMiniSetter(LoggerSQLEntity);
+                }
+                catch
+                {
+                    loggerEnabled = false;
+                    LoggerSQLEntity = null;
+                    Logger = null;
+                }
             }
-            catch
+            else
             {
-                loggerEnabled = false;
+                LoggerSQLEntity = null;
+                Logger = null;
             }
+
 
             // instantiate Repositories
             foreach (PropertyInfo prop in this.GetType().GetProperties())
@@ -121,7 +130,7 @@ namespace AB.Data.Model
                     var instance = Activator.CreateInstance(prop.PropertyType);
                     prop.SetValue(this, instance, null);
 
-                    object[] initializeParameters = new object[] { loadExtCalls, ContextType, ContextParameters, _baseModel, loggerEnabled, loggerSQLEntity, loggedrecordsexpiresonremove };
+                    object[] initializeParameters = new object[] { loadExtCalls, ContextType, ContextParameters, _baseModel, loggerEnabled, LoggerSQLEntity, loggedrecordsexpiresonremove };
                     MethodInfo initialize = prop.PropertyType.GetMethod("Initialize", new Type[] { typeof(bool), typeof(Type), typeof(object[]), typeof(object), typeof(bool), typeof(ABLoggerSQLEntity), typeof(bool) });
                     initialize.Invoke(prop.GetValue(this, null), initializeParameters);
                 }
