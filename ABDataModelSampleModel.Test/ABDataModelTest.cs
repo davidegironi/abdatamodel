@@ -4,7 +4,9 @@ using NUnit.Framework;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
+using System.Data.Entity;
 using System.Data.SqlClient;
+using System.Diagnostics;
 using System.Linq;
 
 namespace AB.DataModelSample.Model.Test
@@ -58,6 +60,82 @@ namespace AB.DataModelSample.Model.Test
             _blogs.blogs_title = "Blog1";
             _blogs.blogs_description = "test description";
             samplemodel.Blogs.Add(true, _blogs); //force this log
+        }
+
+        [Ignore]
+        [Test]
+        public void TimeData()
+        {
+            ClearData();
+            AddTestData();
+
+            SqlConnection sqlConnection = new SqlConnection();
+            sqlConnection.ConnectionString = ConfigurationManager.AppSettings["abdatamodeltestConnectionString"];
+            sqlConnection.Open();
+
+            List<blogs> listtest = new List<blogs>();
+            int runnum = 200;
+
+            List<TimeSpan> instanceElapsed = new List<TimeSpan>();
+            List<TimeSpan> listElapsed = new List<TimeSpan>();
+            List<TimeSpan> modelElapsed = new List<TimeSpan>();
+            List<TimeSpan> efElapsed = new List<TimeSpan>();
+            List<TimeSpan> datasetElapsed = new List<TimeSpan>();
+
+            Stopwatch instanceStopWatch = new Stopwatch();
+            Stopwatch listStopWatch = new Stopwatch();
+            Stopwatch modelStopWatch = new Stopwatch();
+            Stopwatch efStopWatch = new Stopwatch();
+            Stopwatch datasetStopWatch = new Stopwatch();
+
+            for (int i = 0; i < runnum; i++)
+            {
+                Console.WriteLine("Running CreateInstance time test {0} of {1}.", (i + 1), runnum);
+
+                instanceStopWatch.Reset();
+                listStopWatch.Reset();
+                modelStopWatch.Reset();
+                efStopWatch.Reset();
+                datasetStopWatch.Reset();
+
+                instanceStopWatch.Start();
+                using (var context = (DbContext)Activator.CreateInstance(samplemodel.ContextType, samplemodel.ContextParameters))
+                {
+                    instanceStopWatch.Stop();
+                    instanceElapsed.Add(instanceStopWatch.Elapsed);
+                    listStopWatch.Start();
+                    IQueryable<blogs> dbQuery = context.Set<blogs>();
+                    listtest = dbQuery.ToList<blogs>();
+                    listStopWatch.Stop();
+                    listElapsed.Add(listStopWatch.Elapsed);
+                }
+
+                efStopWatch.Start();
+                using (var context = new abdatamodelsampleEntities())
+                {
+                    context.Configuration.AutoDetectChangesEnabled = false;
+                    listtest = context.blogs.ToList();
+                }
+                efStopWatch.Stop();
+                efElapsed.Add(efStopWatch.Elapsed);
+
+                modelStopWatch.Start();
+                samplemodel.Blogs.List();
+                modelStopWatch.Stop();
+                modelElapsed.Add(modelStopWatch.Elapsed);
+
+                datasetStopWatch.Start();
+                new SqlCommand(@"SELECT * FROM blogs", sqlConnection).ExecuteNonQuery();
+                datasetStopWatch.Stop();
+                datasetElapsed.Add(datasetStopWatch.Elapsed);
+            }
+            sqlConnection.Close();
+
+            Console.WriteLine("CreateInstance average time {0}ms.", (new TimeSpan(Convert.ToInt64(instanceElapsed.Average(r => r.Ticks))).TotalMilliseconds));
+            Console.WriteLine("CreateInstance list average time {0}ms.", (new TimeSpan(Convert.ToInt64(listElapsed.Average(r => r.Ticks))).TotalMilliseconds));
+            Console.WriteLine("Model list average time {0}ms.", (new TimeSpan(Convert.ToInt64(modelElapsed.Average(r => r.Ticks))).TotalMilliseconds));
+            Console.WriteLine("EntityFramework list average time {0}ms.", (new TimeSpan(Convert.ToInt64(efElapsed.Average(r => r.Ticks))).TotalMilliseconds));
+            Console.WriteLine("DataSet list average time {0}ms.", (new TimeSpan(Convert.ToInt64(datasetElapsed.Average(r => r.Ticks))).TotalMilliseconds));
         }
 
         [Test]
