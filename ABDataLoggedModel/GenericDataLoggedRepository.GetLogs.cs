@@ -39,9 +39,6 @@ namespace AB.Data.Model
                     string whereid = ABLoggerSQLEntity.SerializeWhereId(ABLoggerSQLEntityFrameworkHelper.GetEntityEntryKeyPairs<T>(context, item));
 
                     ret = LoggerSQLEntity.GetLogs(database, table, whereid);
-
-                    //detach the item to context
-                    context.Set<T>().Remove(item);
                 }
             }
 

@@ -55,11 +55,6 @@ namespace AB.Data.Model
                     }
                     //do log
                     LoggerSQLEntity.LogEntities(context, entitesToLog.ToArray(), (LoggerRecordsExpiresOnRemove ? (Nullable<DateTime>)null : (LoggerSQLEntity.ExpirationDays != null ? DateTime.Now.AddDays((int)LoggerSQLEntity.ExpirationDays) : DateTime.Now.AddDays(ABLoggerSQL.DefaultExpirationDays))));
-                    foreach (T item in items)
-                    {
-                        //detach the item to context
-                        context.Set<T>().Remove(item);
-                    }
                 }
             }
         }

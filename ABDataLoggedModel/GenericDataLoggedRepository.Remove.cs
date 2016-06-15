@@ -55,11 +55,6 @@ namespace AB.Data.Model
                     }
                     //do log
                     LoggerSQLEntity.LogEntities(context, entitesToLog.ToArray());
-                    foreach (T item in items)
-                    {
-                        //detach the item to context
-                        context.Set<T>().Remove(item);
-                    }
                 }
 
                 //eventually make expire all records

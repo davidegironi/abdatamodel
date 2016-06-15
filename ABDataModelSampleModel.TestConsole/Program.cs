@@ -6,7 +6,7 @@ namespace AB.DataModelSample.Model.Test
     {
         static void Main(string[] args)
         {
-            bool runSolo = true;
+            bool runSolo = false;
             Type testclass = typeof(ABDataModelTest);
             if (runSolo)
                 NUnit.ConsoleRunner.Runner.Main(new string[] {
