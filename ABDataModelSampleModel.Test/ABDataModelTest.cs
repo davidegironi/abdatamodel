@@ -194,6 +194,7 @@ namespace AB.DataModelSample.Model.Test
 
             _posts1.posts_title = "Post2";
             samplemodel.Posts.Update(_posts1);
+
             Assert.That(samplemodel.Posts.List(samplemodel.Posts.OrderBy(r => r.posts_title).ThenByDescending(r => r.posts_username)).FirstOrDefault().posts_username, Is.EqualTo("username 010"));
             Assert.That(samplemodel.Posts.List(samplemodel.Posts.OrderBy(r => r.posts_title).ThenBy(r => r.posts_username)).FirstOrDefault().posts_username, Is.EqualTo("username 001"));
             Assert.That(samplemodel.Posts.List(samplemodel.Posts.OrderByDescending(r => r.posts_title).ThenBy(r => r.posts_username)).FirstOrDefault().posts_username, Is.EqualTo("username 002"));
@@ -613,7 +614,6 @@ namespace AB.DataModelSample.Model.Test
 
             Assert.That(expected, Is.EqualTo(actual));
         }
-
 
     }
 
