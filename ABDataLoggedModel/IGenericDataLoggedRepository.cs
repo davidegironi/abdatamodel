@@ -5,6 +5,9 @@
 // Please refer to LICENSE file for licensing information.
 #endregion
 
+using AB.Logger.Objects;
+using System.Collections.Generic;
+
 namespace AB.Data.Model
 {
     public interface IGenericDataLoggedRepository<T, M> : IGenericDataRepository<T, M>
@@ -17,5 +20,6 @@ namespace AB.Data.Model
         bool Update(bool loggerEnabled, ref string[] errors, ref string exceptionTrace, params T[] items);
         void Remove(bool loggerEnabled, params T[] items);
         bool Remove(bool loggerEnabled, bool checkForeingKeys, string[] excludedForeingKeys, ref string[] errors, ref string exceptionTrace, params T[] items);
+        IEnumerable<LoggerSQL> GetLogs(T item);
     }
 }

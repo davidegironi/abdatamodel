@@ -154,7 +154,7 @@ namespace AB.DataModelSample.Model.Test
             //add a debug point here and profile using SQL Server profiler to look what's happens under the hood (i.e. looks at the SQL queries)
 
             posts _posts1 = new posts();
-            _posts1.blogs_id = samplemodel.Blogs.FirstOrDefault(a => a.blogs_title == "Blog1").blogs_id;
+            _posts1.blogs_id = samplemodel.Blogs.FirstOrDefault(r => r.blogs_title == "Blog1").blogs_id;
             _posts1.posts_title = "Post1";
             _posts1.posts_text = "test text 1";
             _posts1.posts_username = "username 010";
@@ -163,7 +163,7 @@ namespace AB.DataModelSample.Model.Test
             Assert.That(samplemodel.Posts.List().Count, Is.EqualTo(1));
 
             posts _posts2 = new posts();
-            _posts2.blogs_id = samplemodel.Blogs.FirstOrDefault(a => a.blogs_title == "Blog1").blogs_id;
+            _posts2.blogs_id = samplemodel.Blogs.FirstOrDefault(r => r.blogs_title == "Blog1").blogs_id;
             _posts2.posts_title = "Post2";
             _posts2.posts_text = "test text 2";
             _posts2.posts_username = "username 001";
@@ -172,7 +172,7 @@ namespace AB.DataModelSample.Model.Test
             Assert.That(samplemodel.Posts.List().Count, Is.EqualTo(2));
 
             posts _posts3 = new posts();
-            _posts3.blogs_id = samplemodel.Blogs.FirstOrDefault(a => a.blogs_title == "Blog1").blogs_id;
+            _posts3.blogs_id = samplemodel.Blogs.FirstOrDefault(r => r.blogs_title == "Blog1").blogs_id;
             _posts3.posts_title = "Post3";
             _posts3.posts_text = "test text 3";
             _posts3.posts_username = "username 002";
@@ -184,7 +184,7 @@ namespace AB.DataModelSample.Model.Test
             Assert.That(samplemodel.Posts.List().Count, Is.EqualTo(2));
 
             _posts3 = new posts();
-            _posts3.blogs_id = samplemodel.Blogs.FirstOrDefault(a => a.blogs_title == "Blog1").blogs_id;
+            _posts3.blogs_id = samplemodel.Blogs.FirstOrDefault(r => r.blogs_title == "Blog1").blogs_id;
             _posts3.posts_title = "Post3";
             _posts3.posts_text = "test text 3";
             _posts3.posts_username = "username 002";
@@ -194,6 +194,10 @@ namespace AB.DataModelSample.Model.Test
 
             _posts1.posts_title = "Post2";
             samplemodel.Posts.Update(_posts1);
+            IGenericDataOrder<posts> a = null;
+
+            a = samplemodel.Posts.OrderBy(r => r.blogs);
+            a = a.ThenBy(r => r.posts_email);
 
             Assert.That(samplemodel.Posts.List(samplemodel.Posts.OrderBy(r => r.posts_title).ThenByDescending(r => r.posts_username)).FirstOrDefault().posts_username, Is.EqualTo("username 010"));
             Assert.That(samplemodel.Posts.List(samplemodel.Posts.OrderBy(r => r.posts_title).ThenBy(r => r.posts_username)).FirstOrDefault().posts_username, Is.EqualTo("username 001"));

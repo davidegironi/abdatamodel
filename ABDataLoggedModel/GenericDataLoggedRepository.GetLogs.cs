@@ -23,7 +23,7 @@ namespace AB.Data.Model
         /// </summary>
         /// <param name="item"></param>
         /// <returns></returns>
-        public IEnumerable<LoggerSQL> GetLogs(T item)
+        public virtual IEnumerable<LoggerSQL> GetLogs(T item)
         {
             IEnumerable<LoggerSQL> ret = Enumerable.Empty<LoggerSQL>();
 
