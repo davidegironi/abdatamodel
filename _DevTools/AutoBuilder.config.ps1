@@ -6,7 +6,7 @@ $solutionName = "ABData"
 $versionMajor = "1"
 $versionMinor = "1"
 $versionBuild = GetVersionBuild
-$versionRevision = "6"
+$versionRevision = "7"
 #build version number
 $assemblyVersion = GetVersion $versionMajor $versionMinor $versionBuild $versionRevision
 $fileVersion = $assemblyVersion
@@ -46,9 +46,6 @@ $builds = @(
 				Name = "ABDataModelSampleModel.Test";
 			},
 			@{
-				Name = "ABDataModelSampleModel.TestConsole";
-			}
-			@{
 				Name = "ABDataModelSampleExtraModel";
 			},
 			@{
@@ -58,13 +55,7 @@ $builds = @(
 				Name = "ABDataModelSampleExtraModel.Test";
 			},
 			@{
-				Name = "ABDataModelSampleExtraModel.TestConsole";
-			},
-			@{
 				Name = "ABDataConcurrencyHelper.Test";
-			},
-			@{
-				Name = "ABDataConcurrencyHelper.TestConsole";
 			}
 		);
 		#files to include in the release binary package

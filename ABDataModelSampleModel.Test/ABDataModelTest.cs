@@ -7,6 +7,7 @@ using System.Configuration;
 using System.Data.Entity;
 using System.Data.SqlClient;
 using System.Diagnostics;
+using System.IO;
 using System.Linq;
 
 namespace AB.DataModelSample.Model.Test
@@ -18,6 +19,8 @@ namespace AB.DataModelSample.Model.Test
 
         public ABDataModelTest()
         {
+            Directory.SetCurrentDirectory(TestContext.CurrentContext.TestDirectory);
+
             samplemodel = new ABDataModelSampleLoggedModel(true, true, ConfigurationManager.AppSettings["loggerSQLConnectionString"], "username", "ABDataModel.Test", "module", 180, false);
 
             //disable log for all
@@ -62,7 +65,7 @@ namespace AB.DataModelSample.Model.Test
             samplemodel.Blogs.Add(true, _blogs); //force this log
         }
 
-        [Ignore]
+        [Ignore("")]
         [Test]
         public void TimeData()
         {

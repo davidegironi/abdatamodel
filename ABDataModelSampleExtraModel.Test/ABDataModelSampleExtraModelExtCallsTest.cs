@@ -3,6 +3,7 @@ using AB.DataModelSample.Model.Entity;
 using NUnit.Framework;
 using System.Configuration;
 using System.Data.SqlClient;
+using System.IO;
 
 namespace AB.DataModelSampleExtra.Model.Test
 {
@@ -14,6 +15,8 @@ namespace AB.DataModelSampleExtra.Model.Test
 
         public ABDataModelSampleExtraModelExtCallsTest()
         {
+            Directory.SetCurrentDirectory(TestContext.CurrentContext.TestDirectory);
+
             samplemodel = new ABDataModelSampleLoggedModel(true, true, ConfigurationManager.AppSettings["loggerSQLConnectionString"], "username", "ABDataModel.Test", "module", 180, false);
             samplemodelextra = new ABDataModelSampleExtraModel(true);
 
