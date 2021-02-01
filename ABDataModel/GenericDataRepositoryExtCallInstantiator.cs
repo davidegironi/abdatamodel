@@ -19,12 +19,35 @@ namespace AB.Data.Model
         /// <param name="assemblyPath"></param>
         /// <param name="assemblyArgs"></param>
         /// <returns></returns>
-        public static IGenericDataRepositoryExtCall CreateGenericDataRepositoryExtCallInstance(string assemblyPath, object[] assemblyArgs)
+        public static IGenericDataRepositoryExtCall CreateGenericDataRepositoryExtCallInstance(string assemblyPath, object callerRepository, object[] assemblyArgs)
         {
             IGenericDataRepositoryExtCall ret = null;
 
             string assemblyType = "AB.Data.Model.ExtCall.GenericDataRepositoryExtCall";
 
+            //try the caller repository and assembly args constructor
+            try
+            {
+                Assembly a = Assembly.LoadFile(Path.GetFullPath(assemblyPath));
+                Type t = a.GetType(assemblyType);
+                ret = (IGenericDataRepositoryExtCall)Activator.CreateInstance(t, callerRepository, assemblyArgs);
+            }
+            catch { }
+            if (ret != null)
+                return ret;
+
+            //try the caller repository constructor
+            try
+            {
+                Assembly a = Assembly.LoadFile(Path.GetFullPath(assemblyPath));
+                Type t = a.GetType(assemblyType);
+                ret = (IGenericDataRepositoryExtCall)Activator.CreateInstance(t, callerRepository);
+            }
+            catch { }
+            if (ret != null)
+                return ret;
+
+            //try the assembly args constructor
             try
             {
                 Assembly a = Assembly.LoadFile(Path.GetFullPath(assemblyPath));
@@ -32,6 +55,19 @@ namespace AB.Data.Model
                 ret = (IGenericDataRepositoryExtCall)Activator.CreateInstance(t, assemblyArgs);
             }
             catch { }
+            if (ret != null)
+                return ret;
+
+            //try the empty constructor
+            try
+            {
+                Assembly a = Assembly.LoadFile(Path.GetFullPath(assemblyPath));
+                Type t = a.GetType(assemblyType);
+                ret = (IGenericDataRepositoryExtCall)Activator.CreateInstance(t);
+            }
+            catch { }
+            if (ret != null)
+                return ret;
 
             return ret;
         }

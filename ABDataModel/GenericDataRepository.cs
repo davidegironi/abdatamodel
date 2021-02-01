@@ -115,7 +115,7 @@ namespace AB.Data.Model
                             assemblyArgs = File.ReadLines(file + ".config").ToArray();
                         }
                         //load the extcall
-                        IGenericDataRepositoryExtCall extCall = GenericDataRepositoryExtCallInstantiator.CreateGenericDataRepositoryExtCallInstance(file, assemblyArgs);
+                        IGenericDataRepositoryExtCall extCall = GenericDataRepositoryExtCallInstantiator.CreateGenericDataRepositoryExtCallInstance(file, this, assemblyArgs);
                         if (extCall != null)
                         {
                             //load extcalls only for this model

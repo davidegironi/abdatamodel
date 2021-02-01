@@ -11,6 +11,11 @@ namespace AB.Data.Model.ExtCall
 
         ABDataModelSampleExtraModel abdatamodelsampleextramodel = null;
 
+        public GenericDataRepositoryExtCall()
+        {
+            abdatamodelsampleextramodel = new ABDataModelSampleExtraModel(false); //do not load ExtCalls here!
+        }
+
         public GenericDataRepositoryExtCall(object callerRepository)
         {
             this.CallerRepository = callerRepository;
