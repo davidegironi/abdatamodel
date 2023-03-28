@@ -194,7 +194,6 @@ namespace AB.Data.Model
                                 }
                             }
 
-                            RelationshipType t = navigationProperty.RelationshipType;
                             var member = context.Entry(item).Member(navigationProperty.Name);
 
                             if (member is DbCollectionEntry)
