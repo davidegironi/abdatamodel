@@ -7,14 +7,6 @@
     <AssemblyVersion>1.2.30307.0</AssemblyVersion>
     <FileVersion>1.2.30307.0</FileVersion>
   </PropertyGroup>
-  <ItemGroup>
-    <None Update="App.Debug.config">
-      <DependentUpon>App.config</DependentUpon>
-    </None>
-    <None Update="App.Release.config">
-      <DependentUpon>App.config</DependentUpon>
-    </None>
-  </ItemGroup>
   <Target Name="ApplyConfigurationConfigFile" AfterTargets="PrepareForBuild" Condition="Exists('App.$(Configuration).config')">
     <ItemGroup>
       <AppConfigWithTargetPath Remove="App.config" />
