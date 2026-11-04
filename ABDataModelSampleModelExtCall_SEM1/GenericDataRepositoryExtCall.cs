@@ -1,5 +1,9 @@
-﻿using AB.DataModelSampleExtra.Model;
-using AB.DataModelSampleExtra.Model.Entity;
+﻿using AB.DataModelSample.ModelExtra;
+#if NETFRAMEWORK
+using AB.DataModelSample.Model.Entity;
+#else
+using AB.DataModelSample.Model.Entity.Context;
+#endif
 using System;
 using System.Linq;
 
@@ -9,17 +13,17 @@ namespace AB.Data.Model.ExtCall
     {
         public object CallerRepository { get; set; }
 
-        ABDataModelSampleExtraModel abdatamodelsampleextramodel = null;
+        ABDataModelSampleModelExtra abdatamodelsampleextramodel = null;
 
         public GenericDataRepositoryExtCall()
         {
-            abdatamodelsampleextramodel = new ABDataModelSampleExtraModel(false); //do not load ExtCalls here!
+            abdatamodelsampleextramodel = new ABDataModelSampleModelExtra(false); //do not load ExtCalls here!
         }
 
         public GenericDataRepositoryExtCall(object callerRepository)
         {
             this.CallerRepository = callerRepository;
-            abdatamodelsampleextramodel = new ABDataModelSampleExtraModel(false); //do not load ExtCalls here!
+            abdatamodelsampleextramodel = new ABDataModelSampleModelExtra(false); //do not load ExtCalls here!
         }
 
         public string DataModelNameAttached

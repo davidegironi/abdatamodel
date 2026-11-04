@@ -1,0 +1,48 @@
+<Project Sdk="Microsoft.NET.Sdk;Microsoft.NET.Sdk.Publish">
+  <PropertyGroup>
+    <TargetFrameworks>net472</TargetFrameworks>
+    <RootNamespace>AB.DataModelSample.ModelExtra.Test</RootNamespace>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <Version>1.2.30307.0</Version>
+    <AssemblyVersion>1.2.30307.0</AssemblyVersion>
+    <FileVersion>1.2.30307.0</FileVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Update="App.Debug.config">
+      <DependentUpon>App.config</DependentUpon>
+    </None>
+    <None Update="App.Release.config">
+      <DependentUpon>App.config</DependentUpon>
+    </None>
+  </ItemGroup>
+  <Target Name="ApplyConfigurationConfigFile" AfterTargets="PrepareForBuild" Condition="Exists('App.$(Configuration).config')">
+    <ItemGroup>
+      <AppConfigWithTargetPath Remove="App.config" />
+      <AppConfigWithTargetPath Include="$(IntermediateOutputPath)$(TargetFileName).config">
+        <TargetPath>$(TargetFileName).config</TargetPath>
+      </AppConfigWithTargetPath>
+    </ItemGroup>
+    <TransformXml Source="App.config" Destination="$(IntermediateOutputPath)$(TargetFileName).config" Transform="App.$(Configuration).config" />
+  </Target>
+  <ItemGroup>
+    <PackageReference Include="AvioBrain.LoggerSQL" Version="1.2.32303.2" />
+    <PackageReference Include="AvioBrain.LoggerSQLEntity" Version="1.2.32303.2" />
+    <PackageReference Include="NUnit" Version="3.12.0" />
+    <PackageReference Include="NUnit3TestAdapter" Version="3.16.1">
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="16.0.1" />
+    <PackageReference Include="MSTest.TestAdapter" Version="1.4.0" />
+    <PackageReference Include="MSTest.TestFramework" Version="1.4.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="System.configuration" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ABDataLoggedModel\ABDataLoggedModel.csproj" />
+    <ProjectReference Include="..\ABDataModelSampleModelExtCall_SEM1\ABDataModelSampleModelExtCall_SEM1.csproj" />
+    <ProjectReference Include="..\ABDataModelSampleModelExtra\ABDataModelSampleModelExtra.csproj" />
+    <ProjectReference Include="..\ABDataModelSampleModel\ABDataModelSampleModel.csproj" />
+    <ProjectReference Include="..\ABDataModel\ABDataModel.csproj" />
+  </ItemGroup>
+</Project>
