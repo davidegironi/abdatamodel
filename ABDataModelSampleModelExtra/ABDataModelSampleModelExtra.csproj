@@ -9,7 +9,7 @@
     <FileVersion>1.2.30116.12</FileVersion>
   </PropertyGroup>
   <ItemGroup Condition="'$(TargetFramework)' == 'net472'">
-    <PackageReference Include="EntityFramework" Version="6.0.0" />
+    <PackageReference Include="EntityFramework" Version="6.5.2" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\ABDataModelSampleModelEFCore\ABDataModelSampleModelEFCore.csproj" Condition="'$(TargetFramework)' == 'netcoreapp3.1'" />
