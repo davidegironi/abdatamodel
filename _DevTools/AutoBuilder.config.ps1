@@ -1,12 +1,12 @@
 
 #solution name to build
-$solutionName = "ABData"
+$solutionName = "ABDataModel"
 
 #set version
 $versionMajor = "1"
 $versionMinor = "2"
 $versionBuild = GetVersionBuild
-$versionRevision = "0"
+$versionRevision = "1"
 #build version number
 $version = GetVersion $versionMajor $versionMinor $versionBuild $versionRevision
 
@@ -33,7 +33,7 @@ $releaseSrcExcludeFiles = @('".git*"');
 $builds = @(
 	@{
 		#solutions filename (.sln)
-		Name = "ABData";
+		Name = "ABDataModel";
 		#msbuild optionals constants
 		Constants = "";
 		#projects to exclude from the release binary package

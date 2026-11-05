@@ -7,7 +7,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace AB.DataModelSample.Model.Entity
+namespace AB.DataModelSample.Model
 {
     using System;
     using System.Collections.Generic;

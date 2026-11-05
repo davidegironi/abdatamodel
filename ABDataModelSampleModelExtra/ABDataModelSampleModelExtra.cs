@@ -1,6 +1,6 @@
 ﻿using AB.Data.Model;
 #if NETFRAMEWORK
-using AB.DataModelSample.Model.Entity;
+using AB.DataModelSample.Model;
 #else
 using AB.DataModelSample.Model.Entity.Context;
 #endif

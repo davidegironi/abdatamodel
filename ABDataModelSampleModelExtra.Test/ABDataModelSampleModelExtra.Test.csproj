@@ -1,11 +1,11 @@
-﻿<Project Sdk="Microsoft.NET.Sdk;Microsoft.NET.Sdk.Publish">
+<Project Sdk="Microsoft.NET.Sdk;Microsoft.NET.Sdk.Publish">
   <PropertyGroup>
     <TargetFrameworks>net472;netcoreapp3.1;net8.0</TargetFrameworks>
     <RootNamespace>AB.DataModelSample.ModelExtra.Test</RootNamespace>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
-    <Version>1.2.30307.0</Version>
-    <AssemblyVersion>1.2.30307.0</AssemblyVersion>
-    <FileVersion>1.2.30307.0</FileVersion>
+    <Version>1.2.32305.1</Version>
+    <AssemblyVersion>1.2.32305.1</AssemblyVersion>
+    <FileVersion>1.2.32305.1</FileVersion>
   </PropertyGroup>
   <ItemGroup>
     <None Update="App.Debug.config">
@@ -25,18 +25,22 @@
     <TransformXml Source="App.config" Destination="$(IntermediateOutputPath)$(TargetFileName).config" Transform="App.$(Configuration).config" />
   </Target>
   <ItemGroup>
-    <PackageReference Include="AvioBrain.LoggerSQL" Version="1.2.32303.2" />
-    <PackageReference Include="AvioBrain.LoggerSQLEntity" Version="1.2.32303.2" />
+    <PackageReference Include="AvioBrain.LoggerSQL" Version="1.2.32305.3" />
+    <PackageReference Include="AvioBrain.LoggerSQLEntity" Version="1.2.32305.3" />
     <PackageReference Include="NUnit" Version="3.12.0" />
     <PackageReference Include="NUnit3TestAdapter" Version="3.16.1">
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
-    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="16.0.1" />
-    <PackageReference Include="MSTest.TestAdapter" Version="4.5.2" />
-    <PackageReference Include="MSTest.TestFramework" Version="4.5.2" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
   </ItemGroup>
   <ItemGroup Condition="'$(TargetFramework)' == 'net472'">
     <Reference Include="System.configuration" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'netcoreapp3.1'">
+    <PackageReference Include="System.Configuration.ConfigurationManager" Version="6.0.0" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net8.0'">
+    <PackageReference Include="System.Configuration.ConfigurationManager" Version="8.0.0" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\ABDataLoggedModel\ABDataLoggedModel.csproj" />

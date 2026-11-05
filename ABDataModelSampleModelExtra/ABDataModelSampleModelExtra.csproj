@@ -1,12 +1,12 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFrameworks>net472;netcoreapp3.1;net8.0</TargetFrameworks>
     <RootNamespace>AB.DataModelSample.ModelExtra</RootNamespace>
     <OutputType>Library</OutputType>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
-    <Version>1.2.30116.12</Version>
-    <AssemblyVersion>1.2.30116.12</AssemblyVersion>
-    <FileVersion>1.2.30116.12</FileVersion>
+    <Version>1.2.32305.1</Version>
+    <AssemblyVersion>1.2.32305.1</AssemblyVersion>
+    <FileVersion>1.2.32305.1</FileVersion>
   </PropertyGroup>
   <ItemGroup Condition="'$(TargetFramework)' == 'net472'">
     <PackageReference Include="EntityFramework" Version="6.5.2" />

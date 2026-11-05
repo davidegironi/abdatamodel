@@ -1,15 +1,18 @@
 ﻿using AB.Data.Model;
 #if NETFRAMEWORK
-using AB.DataModelSample.Model.Entity;
+using AB.DataModelSample.Model;
+using System.Data.Entity;
+using System.Data.SqlClient;
 #else
 using AB.DataModelSample.Model.Entity.Context;
+using AB.DataModelSample.Model.Entity.Models;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Data.SqlClient;
 #endif
 using NUnit.Framework;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
-using System.Data.Entity;
-using System.Data.SqlClient;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
@@ -24,6 +27,10 @@ namespace AB.DataModelSample.Model.Test
         public ABDataModelSampleModelTest()
         {
             Directory.SetCurrentDirectory(TestContext.CurrentContext.TestDirectory);
+
+#if !NETFRAMEWORK
+            AppDomain.CurrentDomain.SetData("APP_CONFIG_FILE", Path.Combine(TestContext.CurrentContext.TestDirectory, "ABDataModelSampleModel.Test.dll.config"));
+#endif
 
             samplemodel = new ABDataModelSampleLoggedModel(true, true, ConfigurationManager.AppSettings["loggerSQLConnectionString"], "username", "ABDataModel.Test", "module", 180, false);
 
@@ -120,7 +127,11 @@ namespace AB.DataModelSample.Model.Test
                 efStopWatch.Start();
                 using (var context = new abdatamodelsamplemodelContext())
                 {
+#if NETFRAMEWORK
                     context.Configuration.AutoDetectChangesEnabled = false;
+#else
+                    context.ChangeTracker.AutoDetectChangesEnabled = false;
+#endif
                     listtest = context.blogs.ToList();
                 }
                 efStopWatch.Stop();
@@ -279,7 +290,7 @@ namespace AB.DataModelSample.Model.Test
 
             //add post
             _posts = new posts();
-            Assert.IsFalse(samplemodel.Posts.CanAdd(_posts));
+            Assert.That(samplemodel.Posts.CanAdd(_posts), Is.EqualTo(false));
 
             _posts.blogs_id = samplemodel.Blogs.FirstOrDefault(a => a.blogs_title == "Blog1").blogs_id;
             _posts.posts_title = "Post1";
@@ -288,10 +299,10 @@ namespace AB.DataModelSample.Model.Test
             _posts.posts_email = "username@email.com";
 
             _posts.posts_title = "Post1<"; //invalid title
-            Assert.IsFalse(samplemodel.Posts.CanAdd(_posts));
+            Assert.That(samplemodel.Posts.CanAdd(_posts), Is.EqualTo(false));
 
             _posts.posts_title = "Post1";
-            Assert.IsTrue(samplemodel.Posts.CanAdd(_posts));
+            Assert.That(samplemodel.Posts.CanAdd(_posts), Is.EqualTo(true));
             samplemodel.Posts.Add(_posts);
 
             Assert.That(samplemodel.Posts.Count(), Is.EqualTo(1));
@@ -380,7 +391,7 @@ namespace AB.DataModelSample.Model.Test
             _posts.posts_text = "test text 1";
             _posts.posts_username = "username";
             _posts.posts_email = "username@email.com";
-            Assert.IsTrue(samplemodel.Posts.CanAdd(_posts));
+            Assert.That(samplemodel.Posts.CanAdd(_posts), Is.EqualTo(true));
 
             //log
             samplemodel.Posts.Add(_posts);
@@ -395,7 +406,7 @@ namespace AB.DataModelSample.Model.Test
             //edit post1
             _posts = samplemodel.Posts.FirstOrDefault(a => a.posts_title == "Post1");
             _posts.posts_text = "test text 2";
-            Assert.IsTrue(samplemodel.Posts.CanUpdate(_posts));
+            Assert.That(samplemodel.Posts.CanUpdate(_posts), Is.EqualTo(true));
 
             //setup logger with new module
             samplemodel.Logger.Module = "SetModel";
@@ -431,14 +442,14 @@ namespace AB.DataModelSample.Model.Test
             _comments.comments_email = "username@email.com";
             samplemodel.Comments.Add(_comments);
 
-            Assert.IsFalse(samplemodel.Posts.CanRemove(_posts));
+            Assert.That(samplemodel.Posts.CanRemove(_posts), Is.EqualTo(false));
             string[] errors = new string[] { };
-            Assert.IsTrue(samplemodel.Posts.CanRemove(false, ref errors, _posts));
-            Assert.IsTrue(samplemodel.Posts.CanRemove(true, new string[] { "FK_comments_posts" }, ref errors, _posts));
-            Assert.IsFalse(samplemodel.Posts.CanRemove(true, new string[] { "invalidnameFK_comments_posts" }, ref errors, _posts));
+            Assert.That(samplemodel.Posts.CanRemove(false, ref errors, _posts), Is.EqualTo(true));
+            Assert.That(samplemodel.Posts.CanRemove(true, new string[] { "FK_comments_posts" }, ref errors, _posts), Is.EqualTo(true));
+            Assert.That(samplemodel.Posts.CanRemove(true, new string[] { "invalidnameFK_comments_posts" }, ref errors, _posts), Is.EqualTo(false));
 
             samplemodel.Comments.Remove(_comments);
-            Assert.IsTrue(samplemodel.Posts.CanRemove(_posts));
+            Assert.That(samplemodel.Posts.CanRemove(_posts), Is.EqualTo(true));
 
             _posts = samplemodel.Posts.Find(_posts.posts_id);
             samplemodel.Posts.Remove(_posts);
@@ -456,7 +467,7 @@ namespace AB.DataModelSample.Model.Test
             _footertext.footertext_title = "FooterText1";
             samplemodel.FooterText.Add(_footertext);
 
-            Assert.IsTrue(samplemodel.FooterText.CanRemove(_footertext));
+            Assert.That(samplemodel.FooterText.CanRemove(_footertext), Is.EqualTo(true));
 
             _footertextdesc = new footertextdesc();
             _footertextdesc.footertext_id = _footertext.footertext_id;
@@ -464,11 +475,11 @@ namespace AB.DataModelSample.Model.Test
             samplemodel.FooterTextDesc.Add(_footertextdesc);
 
             string[] errors = new string[] { };
-            Assert.IsTrue(samplemodel.FooterText.CanRemove(false, ref errors, _footertext));
-            Assert.IsFalse(samplemodel.FooterText.CanRemove(_footertext));
+            Assert.That(samplemodel.FooterText.CanRemove(false, ref errors, _footertext), Is.EqualTo(true));
+            Assert.That(samplemodel.FooterText.CanRemove(_footertext), Is.EqualTo(false));
 
             samplemodel.FooterTextDesc.Remove(_footertextdesc);
-            Assert.IsTrue(samplemodel.FooterText.CanRemove(_footertext));
+            Assert.That(samplemodel.FooterText.CanRemove(_footertext), Is.EqualTo(true));
 
             _footertext = samplemodel.FooterText.Find(_footertext.footertext_id);
             samplemodel.FooterText.Remove(_footertext);
@@ -493,14 +504,14 @@ namespace AB.DataModelSample.Model.Test
             _posts.posts_username = "username";
             _posts.posts_email = "username@email.com";
 
-            Assert.IsFalse(samplemodel.Posts.Add(ref errors, ref exceptionTrace, _posts));
+            Assert.That(samplemodel.Posts.Add(ref errors, ref exceptionTrace, _posts), Is.EqualTo(false));
             Assert.That(errors.Length, Is.EqualTo(0));
-            Assert.IsTrue(!String.IsNullOrEmpty(exceptionTrace));
+            Assert.That(!String.IsNullOrEmpty(exceptionTrace), Is.EqualTo(true));
 
             _posts.blogs_id = samplemodel.Blogs.FirstOrDefault(a => a.blogs_title == "Blog1").blogs_id;
-            Assert.IsTrue(samplemodel.Posts.Add(ref errors, ref exceptionTrace, _posts));
+            Assert.That(samplemodel.Posts.Add(ref errors, ref exceptionTrace, _posts), Is.EqualTo(true));
             Assert.That(errors.Length, Is.EqualTo(0));
-            Assert.IsTrue(String.IsNullOrEmpty(exceptionTrace));
+            Assert.That(String.IsNullOrEmpty(exceptionTrace), Is.EqualTo(true));
 
             //add tags
             _tags = new tags();
@@ -514,39 +525,39 @@ namespace AB.DataModelSample.Model.Test
             //edit post1
             _posts = samplemodel.Posts.FirstOrDefault(a => a.posts_title == "Post1");
             _posts.blogs_id = -1;
-            Assert.IsFalse(samplemodel.Posts.Update(ref errors, ref exceptionTrace, _posts));
+            Assert.That(samplemodel.Posts.Update(ref errors, ref exceptionTrace, _posts), Is.EqualTo(false));
             Assert.That(errors.Length, Is.EqualTo(0));
-            Assert.IsTrue(!String.IsNullOrEmpty(exceptionTrace));
+            Assert.That(!String.IsNullOrEmpty(exceptionTrace), Is.EqualTo(true));
 
             _posts.blogs_id = samplemodel.Blogs.FirstOrDefault(a => a.blogs_title == "Blog1").blogs_id;
-            Assert.IsTrue(samplemodel.Posts.Update(ref errors, ref exceptionTrace, _posts));
+            Assert.That(samplemodel.Posts.Update(ref errors, ref exceptionTrace, _posts), Is.EqualTo(true));
             Assert.That(errors.Length, Is.EqualTo(0));
-            Assert.IsTrue(String.IsNullOrEmpty(exceptionTrace));
+            Assert.That(String.IsNullOrEmpty(exceptionTrace), Is.EqualTo(true));
 
             //add poststotags
             _poststotags = new poststotags();
             _poststotags.posts_id = samplemodel.Posts.FirstOrDefault(a => a.posts_title == "Post1").posts_id;
             _poststotags.poststotags_comments = "123x";
-            Assert.IsFalse(samplemodel.PostsToTags.Add(ref errors, ref exceptionTrace, _poststotags));
+            Assert.That(samplemodel.PostsToTags.Add(ref errors, ref exceptionTrace, _poststotags), Is.EqualTo(false));
             Assert.That(errors.Length, Is.AtLeast(1));
-            Assert.IsTrue(String.IsNullOrEmpty(exceptionTrace));
+            Assert.That(String.IsNullOrEmpty(exceptionTrace), Is.EqualTo(true));
 
             _poststotags.tags_id = samplemodel.Tags.FirstOrDefault(a => a.tags_name == "Tag1").tags_id;
-            Assert.IsTrue(samplemodel.PostsToTags.Add(ref errors, ref exceptionTrace, _poststotags));
+            Assert.That(samplemodel.PostsToTags.Add(ref errors, ref exceptionTrace, _poststotags), Is.EqualTo(true));
             Assert.That(errors.Length, Is.EqualTo(0));
-            Assert.IsTrue(String.IsNullOrEmpty(exceptionTrace));
+            Assert.That(String.IsNullOrEmpty(exceptionTrace), Is.EqualTo(true));
 
             //edit poststotags
             _poststotags = samplemodel.PostsToTags.FirstOrDefault(a => a.poststotags_comments == "123x");
             _poststotags.tags_id = -1;
-            Assert.IsFalse(samplemodel.PostsToTags.Update(ref errors, ref exceptionTrace, _poststotags));
+            Assert.That(samplemodel.PostsToTags.Update(ref errors, ref exceptionTrace, _poststotags), Is.EqualTo(false));
             Assert.That(errors.Length, Is.AtLeast(1));
-            Assert.IsTrue(String.IsNullOrEmpty(exceptionTrace));
+            Assert.That(String.IsNullOrEmpty(exceptionTrace), Is.EqualTo(true));
 
             _poststotags.tags_id = samplemodel.Tags.FirstOrDefault(a => a.tags_name == "Tag1").tags_id;
-            Assert.IsTrue(samplemodel.PostsToTags.Update(ref errors, ref exceptionTrace, _poststotags));
+            Assert.That(samplemodel.PostsToTags.Update(ref errors, ref exceptionTrace, _poststotags), Is.EqualTo(true));
             Assert.That(errors.Length, Is.EqualTo(0));
-            Assert.IsTrue(String.IsNullOrEmpty(exceptionTrace));
+            Assert.That(String.IsNullOrEmpty(exceptionTrace), Is.EqualTo(true));
         }
 
         [Test]
@@ -569,10 +580,10 @@ namespace AB.DataModelSample.Model.Test
             //get post
             _posts = samplemodel.Posts.Find(_posts.posts_id);
             IDictionary<string, object> _postsoriginalvalues = samplemodel.Posts.Helper.GetPropertyValues(_posts);
-            Assert.IsFalse(samplemodel.Posts.Helper.ArePropertyValuesChanged(_posts, _postsoriginalvalues));
+            Assert.That(samplemodel.Posts.Helper.ArePropertyValuesChanged(_posts, _postsoriginalvalues), Is.EqualTo(false));
 
             _posts.posts_text = "test text 3";
-            Assert.IsFalse(samplemodel.Posts.Helper.ArePropertyValuesChanged(_posts, _postsoriginalvalues));
+            Assert.That(samplemodel.Posts.Helper.ArePropertyValuesChanged(_posts, _postsoriginalvalues), Is.EqualTo(false));
 
             //update post by third part
             sqlConnection = new SqlConnection();
@@ -580,10 +591,10 @@ namespace AB.DataModelSample.Model.Test
             sqlConnection.Open();
             new SqlCommand(@"UPDATE posts SET posts_text = 'test text 2' WHERE posts_id = " + _posts.posts_id, sqlConnection).ExecuteNonQuery();
             sqlConnection.Close();
-            Assert.IsTrue(samplemodel.Posts.Helper.ArePropertyValuesChanged(_posts, _postsoriginalvalues));
+            Assert.That(samplemodel.Posts.Helper.ArePropertyValuesChanged(_posts, _postsoriginalvalues), Is.EqualTo(true));
 
             _posts.posts_text = "test text 2";
-            Assert.IsTrue(samplemodel.Posts.Helper.ArePropertyValuesChanged(_posts, _postsoriginalvalues));
+            Assert.That(samplemodel.Posts.Helper.ArePropertyValuesChanged(_posts, _postsoriginalvalues), Is.EqualTo(true));
 
             //update post by third part (take it back to original values)
             sqlConnection = new SqlConnection();
@@ -591,7 +602,7 @@ namespace AB.DataModelSample.Model.Test
             sqlConnection.Open();
             new SqlCommand(@"UPDATE posts SET posts_text = 'test text 1' WHERE posts_id = " + _posts.posts_id, sqlConnection).ExecuteNonQuery();
             sqlConnection.Close();
-            Assert.IsFalse(samplemodel.Posts.Helper.ArePropertyValuesChanged(_posts, _postsoriginalvalues));
+            Assert.That(samplemodel.Posts.Helper.ArePropertyValuesChanged(_posts, _postsoriginalvalues), Is.EqualTo(false));
         }
 
         [Test]

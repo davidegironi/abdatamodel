@@ -1,9 +1,13 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
+    <TargetFrameworks>net472</TargetFrameworks>
+    <NoWarn>$(NoWarn);CS8981</NoWarn>
+    <RootNamespace>AB.DataModelSample.Model</RootNamespace>
+    <Version>1.2.32305.1</Version>
+    <AssemblyVersion>1.2.32305.1</AssemblyVersion>
+    <FileVersion>1.2.32305.1</FileVersion>
     <OutputType>Library</OutputType>
-    <RootNamespace>AB.DataModelSample.Model.Entity</RootNamespace>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
-    <TargetFrameworks>net472;netcoreapp3.1;net8.0</TargetFrameworks>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="EntityFramework" Version="6.5.2" />
