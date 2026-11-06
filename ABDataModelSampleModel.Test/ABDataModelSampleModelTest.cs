@@ -30,11 +30,10 @@ namespace AB.DataModelSample.Model.Test
 
         public ABDataModelSampleModelTest()
         {
-            Directory.SetCurrentDirectory(TestContext.CurrentContext.TestDirectory);
-
 #if !NETFRAMEWORK
             AppDomain.CurrentDomain.SetData("APP_CONFIG_FILE", Path.Combine(TestContext.CurrentContext.TestDirectory, "ABDataModelSampleModel.Test.dll.config"));
 #endif
+            Directory.SetCurrentDirectory(TestContext.CurrentContext.TestDirectory);
 
             samplemodel = new ABDataModelSampleLoggedModel(true, true, ConfigurationManager.AppSettings["loggerSQLConnectionString"], "username", "ABDataModel.Test", "module", 180, false);
 
