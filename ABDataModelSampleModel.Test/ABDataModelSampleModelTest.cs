@@ -1,11 +1,15 @@
 ﻿using AB.Data.Model;
 #if NETFRAMEWORK
 using AB.DataModelSample.Model;
+using AB.DataModelSample.Model.Entity;
+#else
+using AB.DataModelSample.Model.Entity.Models;
+using AB.DataModelSample.Model.Entity.Context;
+#endif
+#if NETFRAMEWORK
 using System.Data.Entity;
 using System.Data.SqlClient;
 #else
-using AB.DataModelSample.Model.Entity.Context;
-using AB.DataModelSample.Model.Entity.Models;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Data.SqlClient;
 #endif

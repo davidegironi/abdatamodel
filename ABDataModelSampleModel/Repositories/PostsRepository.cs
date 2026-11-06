@@ -1,9 +1,11 @@
 ﻿using AB.Data.Model;
-#if !NETFRAMEWORK
-using AB.DataModelSample.Model.Entity.Models;
-#endif
 using System.Linq;
 using System.Text.RegularExpressions;
+#if NETFRAMEWORK
+using AB.DataModelSample.Model.Entity;
+#else
+using AB.DataModelSample.Model.Entity.Models;
+#endif
 
 namespace AB.DataModelSample.Model
 {

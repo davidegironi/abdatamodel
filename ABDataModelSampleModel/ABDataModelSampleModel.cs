@@ -1,12 +1,9 @@
 ﻿using AB.Data.Model;
 using System;
-#if !NETFRAMEWORK
+#if NETFRAMEWORK
+using AB.DataModelSample.Model.Entity;
+#else
 using AB.DataModelSample.Model.Entity.Context;
-#endif
-#if !NETFRAMEWORK
-using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Hosting;
-using Microsoft.Extensions.DependencyInjection;
 #endif
 
 namespace AB.DataModelSample.Model

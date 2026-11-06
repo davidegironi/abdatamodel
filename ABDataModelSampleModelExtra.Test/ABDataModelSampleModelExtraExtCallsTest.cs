@@ -1,5 +1,8 @@
 ﻿using AB.DataModelSample.Model;
-#if !NETFRAMEWORK
+#if NETFRAMEWORK
+using AB.DataModelSample.Model.Entity;
+#else
+using AB.DataModelSample.Model.Entity.Context;
 using AB.DataModelSample.Model.Entity.Models;
 #endif
 using NUnit.Framework;

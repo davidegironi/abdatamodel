@@ -1,0 +1,83 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net472</TargetFrameworks>
+    <NoWarn>$(NoWarn);CS8981</NoWarn>
+    <RootNamespace>AB.DataModelSample.Model</RootNamespace>
+    <Version>1.2.32305.1</Version>
+    <AssemblyVersion>1.2.32305.1</AssemblyVersion>
+    <FileVersion>1.2.32305.1</FileVersion>
+    <OutputType>Library</OutputType>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="EntityFramework" Version="6.5.2" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Update="blogs.cs">
+      <DependentUpon>Model_abdatamodelsamplemodel.tt</DependentUpon>
+    </Compile>
+    <Compile Update="comments.cs">
+      <DependentUpon>Model_abdatamodelsamplemodel.tt</DependentUpon>
+    </Compile>
+    <Compile Update="footertext.cs">
+      <DependentUpon>Model_abdatamodelsamplemodel.tt</DependentUpon>
+    </Compile>
+    <Compile Update="footertextdesc.cs">
+      <DependentUpon>Model_abdatamodelsamplemodel.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model_abdatamodelsamplemodel.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Model_abdatamodelsamplemodel.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model_abdatamodelsamplemodel.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Model_abdatamodelsamplemodel.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model_abdatamodelsamplemodel.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Model_abdatamodelsamplemodel.edmx</DependentUpon>
+    </Compile>
+    <Compile Update="posts.cs">
+      <DependentUpon>Model_abdatamodelsamplemodel.tt</DependentUpon>
+    </Compile>
+    <Compile Update="poststotags.cs">
+      <DependentUpon>Model_abdatamodelsamplemodel.tt</DependentUpon>
+    </Compile>
+    <Compile Update="tags.cs">
+      <DependentUpon>Model_abdatamodelsamplemodel.tt</DependentUpon>
+    </Compile>
+    <Compile Update="tagsextra.cs">
+      <DependentUpon>Model_abdatamodelsamplemodel.tt</DependentUpon>
+    </Compile>
+    <Compile Update="tagsextradetached.cs">
+      <DependentUpon>Model_abdatamodelsamplemodel.tt</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <EntityDeploy Include="Model_abdatamodelsamplemodel.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>Model_abdatamodelsamplemodel.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <None Update="Model_abdatamodelsamplemodel.edmx.diagram">
+      <DependentUpon>Model_abdatamodelsamplemodel.edmx</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Model_abdatamodelsamplemodel.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>Model_abdatamodelsamplemodel.edmx</DependentUpon>
+      <LastGenOutput>Model_abdatamodelsamplemodel.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="Model_abdatamodelsamplemodel.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>Model_abdatamodelsamplemodel.edmx</DependentUpon>
+      <LastGenOutput>Model_abdatamodelsamplemodel.cs</LastGenOutput>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+</Project>
