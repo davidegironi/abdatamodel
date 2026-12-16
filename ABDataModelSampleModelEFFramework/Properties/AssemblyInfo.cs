@@ -10,7 +10,7 @@ using System.Runtime.InteropServices;
 [assembly: AssemblyConfiguration("")]
 [assembly: AssemblyCompany("")]
 [assembly: AssemblyProduct("ABDataModelSampleModelEFFramework")]
-[assembly: AssemblyCopyright("Copyright (c) Davide Gironi 2014")]
+[assembly: AssemblyCopyright("Copyright ©  2026")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]
 
@@ -20,7 +20,7 @@ using System.Runtime.InteropServices;
 [assembly: ComVisible(false)]
 
 // The following GUID is for the ID of the typelib if this project is exposed to COM
-[assembly: Guid("7a1ce0ed-a1c6-40a4-8783-08f98e7e8305")]
+[assembly: Guid("61ee371c-89f8-4e5b-95a1-8f3c5aa3b71e")]
 
 // Version information for an assembly consists of the following four values:
 //

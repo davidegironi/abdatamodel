@@ -2,11 +2,16 @@
 #if NETFRAMEWORK
 using AB.DataModelSample.Model.Entity;
 #else
+using AB.DataModelSample.Model.Entity.Context;
 using AB.DataModelSample.Model.Entity.Models;
 #endif
 using NUnit.Framework;
 using System.Configuration;
+#if NETFRAMEWORK
 using System.Data.SqlClient;
+#else
+using Microsoft.Data.SqlClient;
+#endif
 using System.IO;
 
 namespace AB.DataModelSample.ModelExtra.Test
@@ -19,6 +24,9 @@ namespace AB.DataModelSample.ModelExtra.Test
 
         public ABDataModelSampleModelExtraExtCallsTest()
         {
+#if !NETFRAMEWORK
+            System.AppDomain.CurrentDomain.SetData("APP_CONFIG_FILE", Path.Combine(TestContext.CurrentContext.TestDirectory, "ABDataModelSampleModelExtra.Test.dll.config"));
+#endif
             Directory.SetCurrentDirectory(TestContext.CurrentContext.TestDirectory);
 
             samplemodel = new ABDataModelSampleLoggedModel(true, true, ConfigurationManager.AppSettings["loggerSQLConnectionString"], "username", "ABDataModel.Test", "module", 180, false);
@@ -55,14 +63,14 @@ namespace AB.DataModelSample.ModelExtra.Test
 
             Assert.That(samplemodelextra.TagsExtra.Count(), Is.EqualTo(1));
             Assert.That(samplemodelextra.TagsExtraDetached.Count(), Is.EqualTo(1));
-            Assert.IsFalse(samplemodel.Tags.CanRemove(_tags));
+            Assert.That(samplemodel.Tags.CanRemove(_tags), Is.EqualTo(false));
 
             samplemodel.Tags.Remove(_tags);
 
             Assert.That(samplemodelextra.TagsExtra.Count(), Is.EqualTo(0));
             Assert.That(samplemodelextra.TagsExtraDetached.Count(), Is.EqualTo(0));
 
-            Assert.IsTrue(samplemodel.Tags.CanRemove(_tags));
+            Assert.That(samplemodel.Tags.CanRemove(_tags), Is.EqualTo(true));
         }
     }
 }

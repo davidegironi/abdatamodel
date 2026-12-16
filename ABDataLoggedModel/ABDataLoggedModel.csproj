@@ -1,12 +1,12 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFrameworks>net472</TargetFrameworks>
+    <TargetFrameworks>net472;netcoreapp3.1;net8.0</TargetFrameworks>
     <RootNamespace>AB.Data.Model</RootNamespace>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
-    <Version>1.2.30307.0</Version>
-    <AssemblyVersion>1.2.30307.0</AssemblyVersion>
-    <FileVersion>1.2.30307.0</FileVersion>
-    <PackageVersion>1.2.30307.0</PackageVersion>
+    <Version>1.2.32305.1</Version>
+    <AssemblyVersion>1.2.32305.1</AssemblyVersion>
+    <FileVersion>1.2.32305.1</FileVersion>
+    <PackageVersion>1.2.32305.1</PackageVersion>
     <AssemblyTitle>ABDataLoggedModel</AssemblyTitle>
     <Title>Data Logged Model</Title>
     <Product>Data Logged Model</Product>
@@ -42,10 +42,10 @@
     </None>
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="AvioBrain.LoggerSQL" Version="1.2.32303.2" />
-    <PackageReference Include="AvioBrain.LoggerSQLEntity" Version="1.2.32303.2" />
+    <PackageReference Include="AvioBrain.LoggerSQL" Version="1.2.32305.3" />
+    <PackageReference Include="AvioBrain.LoggerSQLEntity" Version="1.2.32305.3" />
   </ItemGroup>
-  <ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net472'">
     <Reference Include="System.ComponentModel.DataAnnotations" />
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="Microsoft.CSharp" />

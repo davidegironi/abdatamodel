@@ -8,7 +8,11 @@
 using AB.Logger;
 using System;
 using System.Collections.Generic;
+#if NETFRAMEWORK
 using System.Data.Entity;
+#else
+using Microsoft.EntityFrameworkCore;
+#endif
 using System.Linq;
 
 namespace AB.Data.Model
@@ -31,7 +35,9 @@ namespace AB.Data.Model
                 //get entites to log
                 using (var context = (DbContext)Activator.CreateInstance(ContextType, ContextParameters))
                 {
+#if NETFRAMEWORK
                     context.Configuration.ProxyCreationEnabled = false;
+#endif
                     foreach (T item in items)
                     {
                         context.Entry(item).State = EntityState.Modified;

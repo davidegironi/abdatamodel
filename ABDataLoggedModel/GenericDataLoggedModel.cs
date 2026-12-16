@@ -7,8 +7,13 @@
 
 using AB.Logger;
 using System;
+#if NETFRAMEWORK
 using System.Data.Entity;
 using System.Data.SqlClient;
+#else
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Data.SqlClient;
+#endif
 using System.Reflection;
 
 namespace AB.Data.Model
@@ -84,7 +89,11 @@ namespace AB.Data.Model
                     string database = "";
                     using (var context = (DbContext)Activator.CreateInstance(ContextType, ContextParameters))
                     {
+#if NETFRAMEWORK
                         string connectString = context.Database.Connection.ConnectionString.ToString();
+#else
+                        string connectString = context.Database.GetDbConnection().ConnectionString;
+#endif
                         SqlConnectionStringBuilder builder = new SqlConnectionStringBuilder(connectString);
                         database = builder.InitialCatalog;
                     }

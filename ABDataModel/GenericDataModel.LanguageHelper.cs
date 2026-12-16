@@ -11,7 +11,11 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Text;
+#if NET472
 using System.Web.Script.Serialization;
+#else
+using System.Text.Json;
+#endif
 
 namespace AB.Data.Model
 {
@@ -239,7 +243,11 @@ namespace AB.Data.Model
                     try
                     {
                         string jsontext = File.ReadAllText(filename);
+#if NET472
                         language = new JavaScriptSerializer().Deserialize<Dictionary<string, string>>(jsontext);
+#else
+                        language = JsonSerializer.Deserialize<Dictionary<string, string>>(jsontext);
+#endif
                         ret = true;
                     }
                     catch { }
@@ -267,7 +275,12 @@ namespace AB.Data.Model
                     //serialize the list
                     try
                     {
-                        string jsontext = new SimpleJsonFormatter(new JavaScriptSerializer().Serialize(language)).Format();
+#if NET472
+                        string json = new JavaScriptSerializer().Serialize(language);
+#else
+                        string json = JsonSerializer.Serialize(language);
+#endif
+                        string jsontext = new SimpleJsonFormatter(json).Format();
                         File.WriteAllText(filename, jsontext, Encoding.UTF8);
                         ret = true;
                     }

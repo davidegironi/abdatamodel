@@ -6,7 +6,11 @@
 #endregion
 
 using System;
+#if NETFRAMEWORK
 using System.Data.Entity;
+#else
+using Microsoft.EntityFrameworkCore;
+#endif
 using System.Linq;
 using System.Linq.Expressions;
 

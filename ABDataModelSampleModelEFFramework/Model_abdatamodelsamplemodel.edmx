@@ -4,7 +4,7 @@
   <edmx:Runtime>
     <!-- SSDL content -->
     <edmx:StorageModels>
-      <Schema Namespace="tst_abdatamodelsamplemodelModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+      <Schema Namespace="abdatamodelsamplemodelModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
         <EntityType Name="blogs">
           <Key>
             <PropertyRef Name="blogs_id" />
@@ -152,7 +152,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <EntityContainer Name="tst_abdatamodelsamplemodelModelStoreContainer">
+        <EntityContainer Name="abdatamodelsamplemodelModelStoreContainer">
           <EntitySet Name="blogs" EntityType="Self.blogs" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="comments" EntityType="Self.comments" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="footertext" EntityType="Self.footertext" Schema="dbo" store:Type="Tables" />
@@ -391,7 +391,7 @@
     <!-- C-S mapping content -->
     <edmx:Mappings>
       <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
-        <EntityContainerMapping StorageEntityContainer="tst_abdatamodelsamplemodelModelStoreContainer" CdmEntityContainer="abdatamodelsamplemodelContext">
+        <EntityContainerMapping StorageEntityContainer="abdatamodelsamplemodelModelStoreContainer" CdmEntityContainer="abdatamodelsamplemodelContext">
           <EntitySetMapping Name="blogs">
             <EntityTypeMapping TypeName="abdatamodelsamplemodelModel.blogs">
               <MappingFragment StoreEntitySet="blogs">
