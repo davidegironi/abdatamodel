@@ -1,7 +1,7 @@
 About
 ===
 
-**ABDataModel** is a **generic data access layer** built on top of the *.NET Entity Framework*.
+**ABDataModel** is a generic .NET data access and repository layer built on Entity Framework.
 
 ## Development
 

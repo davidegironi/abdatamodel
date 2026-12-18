@@ -11,7 +11,7 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Text;
-#if NET472
+#if NETFRAMEWORK
 using System.Web.Script.Serialization;
 #else
 using System.Text.Json;
@@ -243,7 +243,7 @@ namespace AB.Data.Model
                     try
                     {
                         string jsontext = File.ReadAllText(filename);
-#if NET472
+#if NETFRAMEWORK
                         language = new JavaScriptSerializer().Deserialize<Dictionary<string, string>>(jsontext);
 #else
                         language = JsonSerializer.Deserialize<Dictionary<string, string>>(jsontext);
@@ -275,7 +275,7 @@ namespace AB.Data.Model
                     //serialize the list
                     try
                     {
-#if NET472
+#if NETFRAMEWORK
                         string json = new JavaScriptSerializer().Serialize(language);
 #else
                         string json = JsonSerializer.Serialize(language);
