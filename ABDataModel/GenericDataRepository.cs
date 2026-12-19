@@ -174,13 +174,13 @@ namespace AB.Data.Model
         }
 
         /// <summary>
-        /// Check if items has foreign keys dependencies
+        /// Check if items has foreing keys dependencies
         /// </summary>
-        /// <param name="excludedNavigationPropertiesName"></param>
+        /// <param name="excludedForeingKeys"></param>
         /// <param name="errors"></param>
         /// <param name="items"></param>
         /// <returns></returns>
-        private bool CheckEntiryEntriesHasForeingKeysDependency(string[] excludedNavigationPropertiesName, ref string[] errors, params T[] items)
+        private bool CheckEntiryEntriesHasForeingKeysDependency(string[] excludedForeingKeys, ref string[] errors, params T[] items)
         {
             bool ret = false;
 
@@ -188,46 +188,54 @@ namespace AB.Data.Model
             {
                 foreach (T item in items)
                 {
+                    //attach the item to context
                     context.Set<T>().Attach(item);
+
 #if NETFRAMEWORK
+                    //loop navigation properties
                     EntityType entityType = ((IObjectContextAdapter)context).ObjectContext.CreateObjectSet<T>().EntitySet.ElementType;
-                    foreach (NavigationProperty navigationProperty in entityType.NavigationProperties)
+                    foreach (NavigationProperty navigationProperty in entityType.NavigationProperties.Where(x => x.GetDependentProperties().Count() == 0))
                     {
-                        if (navigationProperty.GetDependentProperties().Count() == 0)
+                        if (excludedForeingKeys != null)
                         {
-                            if (excludedNavigationPropertiesName != null && excludedNavigationPropertiesName.Contains(navigationProperty.RelationshipType.Name))
+                            if (excludedForeingKeys.Contains(navigationProperty.RelationshipType.Name))
+                            {
                                 continue;
+                            }
+                        }
 #else
+                    //loop navigation properties
                     var entityType = context.Model.FindEntityType(typeof(T));
-                    if (excludedNavigationPropertiesName == null)
-                        excludedNavigationPropertiesName = new string[] { };
-                    foreach (PropertyInfo navigationProperty in entityType.GetNavigations()
-                        .Where(x => !x.IsOnDependent && !excludedNavigationPropertiesName.Contains(x.ForeignKey.GetConstraintName()))
-                        .Select(x => x.PropertyInfo))
+                    if (excludedForeingKeys == null)
+                        excludedForeingKeys = new string[] { };
+                    foreach (PropertyInfo navigationProperty in entityType.GetNavigations().Where(x => !x.IsOnDependent && !excludedForeingKeys.Contains(x.ForeignKey.GetConstraintName())).Select(x => x.PropertyInfo))
                     {
 #endif
-                            var member = context.Entry(item).Member(navigationProperty.Name);
+                        var member = context.Entry(item).Member(navigationProperty.Name);
 #if NETFRAMEWORK
-                            if (member is DbCollectionEntry)
+                        if (member is DbCollectionEntry)
 #else
                         if (member is CollectionEntry)
 #endif
+                        {
+                            if (context.Entry(item).Collection(navigationProperty.Name).Query().GetEnumerator().MoveNext())
                             {
-                                if (context.Entry(item).Collection(navigationProperty.Name).Query().GetEnumerator().MoveNext())
-                                    errors = errors.Concat(new string[] { String.Format(languageBase.foreingKeyErrorRaised, navigationProperty.Name) }).ToArray();
+                                //add errors string
+                                errors = errors.Concat(new string[] { String.Format(languageBase.foreingKeyErrorRaised, navigationProperty.Name) }).ToArray();
                             }
+                        }
 #if NETFRAMEWORK
-                            else if (member is DbReferenceEntry)
+                        else if (member is DbReferenceEntry)
 #else
                         else if (member is ReferenceEntry)
 #endif
+                        {
+                            if (context.Entry(item).Reference(navigationProperty.Name).Query().GetEnumerator().MoveNext())
                             {
-                                if (context.Entry(item).Reference(navigationProperty.Name).Query().GetEnumerator().MoveNext())
-                                    errors = errors.Concat(new string[] { String.Format(languageBase.foreingKeyErrorRaised, navigationProperty.Name) }).ToArray();
+                                //add errors string
+                                errors = errors.Concat(new string[] { String.Format(languageBase.foreingKeyErrorRaised, navigationProperty.Name) }).ToArray();
                             }
-#if NETFRAMEWORK
                         }
-#endif
                     }
                     if (errors.Length == 0)
                         ret = true;
