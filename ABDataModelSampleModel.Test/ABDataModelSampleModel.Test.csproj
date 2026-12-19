@@ -3,9 +3,9 @@
     <TargetFrameworks>net472;netcoreapp3.1;net8.0</TargetFrameworks>
     <RootNamespace>AB.DataModelSample.Model.Test</RootNamespace>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
-    <Version>1.2.32417.1</Version>
-    <AssemblyVersion>1.2.32417.1</AssemblyVersion>
-    <FileVersion>1.2.32417.1</FileVersion>
+    <Version>1.2.32418.1</Version>
+    <AssemblyVersion>1.2.32418.1</AssemblyVersion>
+    <FileVersion>1.2.32418.1</FileVersion>
   </PropertyGroup>
   <ItemGroup>
     <None Update="App.Debug.config">
@@ -51,8 +51,8 @@
     <PackageReference Include="EntityFramework" Version="6.5.2" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="AvioBrain.LoggerSQL" Version="1.2.32417.3" />
-    <PackageReference Include="AvioBrain.LoggerSQLEntity" Version="1.2.32417.3" />
+    <PackageReference Include="AvioBrain.LoggerSQL" Version="1.2.32418.3" />
+    <PackageReference Include="AvioBrain.LoggerSQLEntity" Version="1.2.32418.3" />
   </ItemGroup>
   <ItemGroup Condition="'$(TargetFramework)' == 'net472'">
     <Reference Include="System.ComponentModel.DataAnnotations" />
