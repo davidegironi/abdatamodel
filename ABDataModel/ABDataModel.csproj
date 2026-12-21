@@ -3,10 +3,10 @@
     <TargetFrameworks>net472;netcoreapp3.1;net8.0</TargetFrameworks>
     <RootNamespace>AB.Data.Model</RootNamespace>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
-    <Version>1.2.32418.1</Version>
-    <AssemblyVersion>1.2.32418.1</AssemblyVersion>
-    <FileVersion>1.2.32418.1</FileVersion>
-    <PackageVersion>1.2.32418.1</PackageVersion>
+    <Version>1.2.32420.2</Version>
+    <AssemblyVersion>1.2.32420.2</AssemblyVersion>
+    <FileVersion>1.2.32420.2</FileVersion>
+    <PackageVersion>1.2.32420.2</PackageVersion>
     <AssemblyTitle>ABDataModel</AssemblyTitle>
     <Title>Data Model</Title>
     <Product>Data Model</Product>
