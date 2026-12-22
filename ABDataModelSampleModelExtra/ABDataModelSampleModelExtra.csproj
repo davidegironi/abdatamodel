@@ -4,9 +4,9 @@
     <RootNamespace>AB.DataModelSample.ModelExtra</RootNamespace>
     <OutputType>Library</OutputType>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
-    <Version>1.2.32420.2</Version>
-    <AssemblyVersion>1.2.32420.2</AssemblyVersion>
-    <FileVersion>1.2.32420.2</FileVersion>
+    <Version>1.2.32421.2</Version>
+    <AssemblyVersion>1.2.32421.2</AssemblyVersion>
+    <FileVersion>1.2.32421.2</FileVersion>
   </PropertyGroup>
   <ItemGroup Condition="'$(TargetFramework)' == 'net472'">
     <PackageReference Include="EntityFramework" Version="6.5.2" />
